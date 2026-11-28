@@ -28,6 +28,8 @@ const BUDGET = {
   // Carousel art: cards cap out at 360px tall (--game-image-height).
   'OneSecond.png': { width: 1200, quality: 80 },
   'Handborne.png': { width: 1200, quality: 80 },
+  // 'TheSanctuary.png' is deliberately absent: it's small pixel art, and a lossy
+  // resize would smear the pixels, so it ships as the original PNG.
   'Cent-Isle-1.png': { width: 1000, quality: 80 },
   'crownlands_img.jpg': { width: 1200, quality: 80 },
   'game1.jpeg': { width: 900, quality: 80 },

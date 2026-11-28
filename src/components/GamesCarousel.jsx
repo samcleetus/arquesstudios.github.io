@@ -55,6 +55,35 @@ const GAMES = [
     ],
   },
   {
+    id: 'the-sanctuary',
+    title: 'The Sanctuary',
+    accent: '#c0703a',
+    platform: 'macOS',
+    genre: 'Simulation',
+    paragraphs: [
+      <>
+        Run a wildlife rescue clinic with a partner! Patients arrive with injuries and needs: grab
+        supplies from the Pantry and Medicine shelves, treat them at the Wash Tub, Exam Table and
+        Heat Lamp, and release them back to the wild before their patience runs out. Talk it
+        through, split the jobs, and earn up to three stars per patient.
+      </>,
+      <>
+        <a href="https://arques-studios.itch.io/the-sanctuary" target="_blank" rel="noopener">
+          <strong>Play now!</strong>
+        </a>
+      </>,
+    ],
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/TheSanctuary.png',
+        width: 630,
+        height: 500,
+        alt: 'Title art for The Sanctuary, a two-giraffe wildlife rescue clinic',
+      },
+    ],
+  },
+  {
     id: 'ascata',
     title: 'Ascata',
     accent: '#f08050',
