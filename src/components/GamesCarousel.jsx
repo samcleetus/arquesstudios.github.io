@@ -11,6 +11,9 @@ const GAMES = [
     accent: '#bf3a5b',
     comingSoon: true,
     artLed: true,
+    paragraphs: [
+      'Race through a living 3D comic book. One second is all it takes for disaster to strike, and every choice shapes the final page.',
+    ],
     imageLayoutClass: 'single',
     images: [
       {
@@ -28,12 +31,7 @@ const GAMES = [
     platform: 'PC',
     genre: 'Platformer',
     paragraphs: [
-      <>
-        <strong>Handborne</strong> is an experimental platformer controlled through physical hand
-        gestures captured by an ordinary webcam. Walk with two fingers. Jump with the motion of your
-        hand.
-      </>,
-      'The game is the first public demonstration of MotionCore, a gesture-input system designed to translate physical movement into responsive gameplay. Handborne exists to test that mechanism in a real game and to explore how new forms of input can inspire new forms of game design.',
+      'An experimental platformer controlled through hand gestures from an ordinary webcam. Walk with two fingers, and jump with the motion of your hand.',
     ],
     imageLayoutClass: 'single',
     images: [
@@ -50,6 +48,9 @@ const GAMES = [
     title: 'The Sanctuary',
     accent: '#c0703a',
     artLed: true,
+    paragraphs: [
+      'Run a wildlife rescue clinic with a partner. Treat each patient, then release them back to the wild.',
+    ],
     imageLayoutClass: 'single',
     images: [
       {
@@ -65,6 +66,9 @@ const GAMES = [
     title: 'Ascata',
     accent: '#f08050',
     artLed: true,
+    paragraphs: [
+      'An endless vertical platformer through factories, cityscapes, and forests. Free on the App Store.',
+    ],
     action: {
       href: 'https://apps.apple.com/us/app/ascata/id6751079885',
       label: 'App Store',
@@ -91,7 +95,9 @@ const GAMES = [
     accent: '#d4a820',
     comingSoon: true,
     artLed: true,
-    paragraphs: ['A financial literacy game about the intuition behind investing.'],
+    paragraphs: [
+      'A financial literacy game about the intuition behind investing. Each match drops you into a shifting economy of inflation, volatility, and time.',
+    ],
     imageLayoutClass: 'single',
     images: [
       {
@@ -107,6 +113,9 @@ const GAMES = [
     title: 'Crownlands',
     accent: '#4e9466',
     artLed: true,
+    paragraphs: [
+      'An experimental world-builder for players and dungeon masters. Adjust geography, climate, and regional tension, and it assembles a map shaped by those choices.',
+    ],
     action: {
       href: 'https://crownlands.vercel.app/',
       label: 'Open',
@@ -126,7 +135,9 @@ const GAMES = [
     title: 'The Flower Shop',
     accent: '#d4577f',
     artLed: true,
-    paragraphs: ['Send a virtual bouquet by text. Free.'],
+    paragraphs: [
+      'Build a virtual bouquet, write a card, and send it by text or link. Sending is free, and there is no app to install.',
+    ],
     action: {
       href: 'https://flowershop.arquesstudios.com',
       label: 'Open',
@@ -144,9 +155,11 @@ const GAMES = [
   {
     id: 'saber',
     title: 'Saber',
-    accent: '#ffab2b',
+    accent: '#49c4ff',
     artLed: true,
-    paragraphs: ['An in-development tool for macOS.'],
+    paragraphs: [
+      'An in-development macOS menu-bar utility that turns your cursor into an energy blade. Circle to capture a screenshot, or slash a file to move it or send it to the Trash.',
+    ],
     action: {
       href: 'https://arques-studios.itch.io/saber',
       label: 'Open',
@@ -154,10 +167,10 @@ const GAMES = [
     imageLayoutClass: 'single',
     images: [
       {
-        src: '/images/saber.svg',
-        width: 800,
-        height: 1000,
-        alt: 'A gold sword on a night field, the mark for Saber',
+        src: '/images/saber.webp',
+        width: 512,
+        height: 512,
+        alt: 'A blue energy blade on a dark teal glow, the art for Saber',
       },
     ],
   },

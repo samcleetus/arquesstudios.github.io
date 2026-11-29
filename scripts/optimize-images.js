@@ -38,6 +38,8 @@ const BUDGET = {
   'about.jpg': { width: 760, quality: 80 },
   // Flat storefront icon. Lossless so the solid colors stay clean.
   'flower-shop.png': { width: 960, lossless: true },
+  // Saber key art, painted at card size. Source is already 512px.
+  'saber.png': { width: 512, quality: 82 },
 };
 
 /** Sources no longer referenced anywhere — kept in the repo, left out of the build. */
