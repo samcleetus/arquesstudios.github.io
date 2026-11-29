@@ -10,16 +10,7 @@ const GAMES = [
     title: 'One Second: Issue #1',
     accent: '#bf3a5b',
     comingSoon: true,
-    platform: 'PC & Console',
-    genre: 'Narrative Action',
-    paragraphs: [
-      <>
-        <strong>One second</strong> is all it takes for disaster to strike - and only you are fast
-        enough to stop it. Race through a living 3D comic book, rescuing civilians, outsmarting
-        criminals, and untangling a chain of split-second threats.
-      </>,
-      'Every choice shapes the crisis - and the final comic page that tells your story.',
-    ],
+    artLed: true,
     imageLayoutClass: 'single',
     images: [
       {
@@ -58,21 +49,7 @@ const GAMES = [
     id: 'the-sanctuary',
     title: 'The Sanctuary',
     accent: '#c0703a',
-    platform: 'macOS',
-    genre: 'Simulation',
-    paragraphs: [
-      <>
-        Run a wildlife rescue clinic with a partner! Patients arrive with injuries and needs: grab
-        supplies from the Pantry and Medicine shelves, treat them at the Wash Tub, Exam Table and
-        Heat Lamp, and release them back to the wild before their patience runs out. Talk it
-        through, split the jobs, and earn up to three stars per patient.
-      </>,
-      <>
-        <a href="https://arques-studios.itch.io/the-sanctuary" target="_blank" rel="noopener">
-          <strong>Play now!</strong>
-        </a>
-      </>,
-    ],
+    artLed: true,
     imageLayoutClass: 'single',
     images: [
       {
@@ -87,17 +64,11 @@ const GAMES = [
     id: 'ascata',
     title: 'Ascata',
     accent: '#f08050',
-    platform: 'iOS',
-    genre: 'Platformer',
-    paragraphs: [
-      <>
-        <strong>Ascata</strong> is Arques Studios&apos; debut mobile release - an endless vertical
-        platformer with multiple immersive settings and a wide range of unlockable character skins.
-        Jump through gear-filled factories, vibrant cityscapes, and mysterious forests. Every run
-        offers a fresh and exciting experience.
-      </>,
-      'Download and play for free on the App Store!',
-    ],
+    artLed: true,
+    action: {
+      href: 'https://apps.apple.com/us/app/ascata/id6751079885',
+      label: 'App Store',
+    },
     imageLayoutClass: 'ascata-gallery',
     images: [
       {
@@ -119,16 +90,8 @@ const GAMES = [
     title: 'Cent Isle',
     accent: '#d4a820',
     comingSoon: true,
-    platform: 'Mobile',
-    genre: 'Educational',
-    paragraphs: [
-      <>
-        <strong>Cent Isle</strong> is a financial literacy game built to teach the intuition behind
-        investing through interactive gameplay.
-      </>,
-      'Each match drops you into a shifting economy where inflation, volatility, and time work against you. Build your portfolio, adapt your strategy, and see how your decisions hold up under real pressure.',
-      'No formulas. No textbooks. Just the instincts you\'ll actually use.',
-    ],
+    artLed: true,
+    paragraphs: ['A financial literacy game about the intuition behind investing.'],
     imageLayoutClass: 'single',
     images: [
       {
@@ -143,23 +106,11 @@ const GAMES = [
     id: 'crownlands',
     title: 'Crownlands',
     accent: '#4e9466',
-    platform: 'Web',
-    genre: 'World-Builder',
-    paragraphs: [
-      <>
-        <strong>Crownlands</strong> is an experimental world-building assistant for players and
-        dungeon masters who want to bring their fantasy kingdoms to life. By adjusting parameters
-        like geography, climate, and regional tension, Crownlands procedurally assembles a custom
-        map shaped directly by those choices.
-      </>,
-      <>
-        Check out{' '}
-        <a href="https://crownlands.vercel.app/" target="_blank" rel="noopener">
-          <strong>Crownlands</strong>
-        </a>{' '}
-        and build a world of your own!
-      </>,
-    ],
+    artLed: true,
+    action: {
+      href: 'https://crownlands.vercel.app/',
+      label: 'Open',
+    },
     imageLayoutClass: 'single',
     images: [
       {
@@ -167,6 +118,46 @@ const GAMES = [
         width: 2001,
         height: 1927,
         alt: 'Concept art of a procedurally generated Crownlands realm',
+      },
+    ],
+  },
+  {
+    id: 'flower-shop',
+    title: 'The Flower Shop',
+    accent: '#d4577f',
+    artLed: true,
+    paragraphs: ['Send a virtual bouquet by text. Free.'],
+    action: {
+      href: 'https://flowershop.arquesstudios.com',
+      label: 'Open',
+    },
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/flower-shop.webp',
+        width: 997,
+        height: 886,
+        alt: 'Storefront icon for The Flower Shop',
+      },
+    ],
+  },
+  {
+    id: 'saber',
+    title: 'Saber',
+    accent: '#ffab2b',
+    artLed: true,
+    paragraphs: ['An in-development tool for macOS.'],
+    action: {
+      href: 'https://arques-studios.itch.io/saber',
+      label: 'Open',
+    },
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/saber.svg',
+        width: 800,
+        height: 1000,
+        alt: 'A gold sword on a night field, the mark for Saber',
       },
     ],
   },
@@ -181,14 +172,16 @@ function getWrappedIndex(index, length) {
 }
 
 function ArchWindow({ game, isCenter, isClone }) {
+  const hidden = isClone || !isCenter;
   return (
     <article
       className={`arch-window${isCenter ? ' is-center' : ''}`}
       data-carousel-card=""
       data-game={game.id}
+      data-art-led={game.artLed ? 'true' : undefined}
       data-carousel-clone={isClone ? 'true' : undefined}
-      aria-hidden={isClone || !isCenter ? 'true' : undefined}
-      inert={isClone ? '' : undefined}
+      aria-hidden={hidden ? 'true' : undefined}
+      inert={hidden ? '' : undefined}
       style={{ '--game-accent': game.accent }}
     >
       <div className="arch-card">
@@ -196,13 +189,26 @@ function ArchWindow({ game, isCenter, isClone }) {
           <h3>{game.title}</h3>
           {game.comingSoon && <span className="badge badge--coming-soon">Coming Soon</span>}
         </header>
-        <div className="game-meta">
-          <span className="badge badge--platform">{game.platform}</span>
-          <span className="badge badge--genre">{game.genre}</span>
-        </div>
-        {game.paragraphs.map((paragraph, index) => (
+        {game.platform && game.genre && (
+          <div className="game-meta">
+            <span className="badge badge--platform">{game.platform}</span>
+            <span className="badge badge--genre">{game.genre}</span>
+          </div>
+        )}
+        {game.paragraphs?.map((paragraph, index) => (
           <p key={`${game.id}-paragraph-${index}`}>{paragraph}</p>
         ))}
+        {game.action && (
+          <a
+            className="button button--primary card-action"
+            href={game.action.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${game.action.label}: ${game.title}`}
+          >
+            {game.action.label}
+          </a>
+        )}
         <div className={`game-images ${game.imageLayoutClass}`}>
           {game.images.map((image, index) => (
             <figure key={`${game.id}-image-${index}`}>
@@ -396,15 +402,12 @@ function GamesCarousel() {
   };
 
   const activeGame = GAMES[activeRealIndex];
+  const activeDetail = [activeGame.platform, activeGame.genre].filter(Boolean).join(', ');
 
   return (
     <section id="games" className="games" aria-label="Arques Studios Games" data-defense="keep">
       <div className="section-heading" data-animate="">
         <h2>Games</h2>
-        <p className="section-intro">
-          Explore the growing library of Arques Studios. Each project blends narrative, atmosphere,
-          and mechanics to create memorable journeys.
-        </p>
       </div>
 
       <div className="arch-gallery-shell">
@@ -459,7 +462,7 @@ function GamesCarousel() {
       </div>
 
       <p className="arch-live" aria-live="polite">
-        {`${activeGame.title} — ${activeGame.platform}, ${activeGame.genre}`}
+        {activeDetail ? `${activeGame.title} — ${activeDetail}` : activeGame.title}
       </p>
     </section>
   );

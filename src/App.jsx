@@ -128,9 +128,13 @@ function App() {
           <div className="hero__background" aria-hidden="true" data-parallax="0.25" />
           <div className="hero-left" data-animate="">
             <h2 id="hero-heading">Worlds built to last.</h2>
-            <p>One developer. Multiple worlds. Infinite stories.</p>
-            <a href="#games" className="button button--primary">
-              Start Playing
+            <a
+              href="https://arques-studios.itch.io/"
+              className="button button--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Play
             </a>
           </div>
         </main>
@@ -146,18 +150,10 @@ function App() {
           <div className="about-text" data-animate="">
             <h2>About</h2>
             <p>
-              As a solo game developer, I founded Arques Studios as a means through which to build worlds
-              and tell stories through gameplay. Every detail, from concept and code to design and marketing,
-              is crafted with care to bring unique ideas to life.
+              As a solo game developer, I founded Arques Studios to build worlds and tell stories through gameplay.
             </p>
             <p>
-              Inspired by the Chateau d&apos;Arques, a symbol of enduring craftsmanship, resilience, and
-              artistry, I strive to create games built with the same precision and imagination. Whether
-              through vibrant worlds or memorable characters, my goal is to craft stories that stay with
-              players long after the game ends and experiences that stand the test of time.
-            </p>
-            <p>
-              I&apos;m excited to keep building one game at a time.
+              Inspired by the Château d&apos;Arques, a symbol of endurance and craft, I make games to last. One at a time.
             </p>
             <a href="#contact" className="button button--primary">
               Contact Us
@@ -168,9 +164,9 @@ function App() {
               className="fortress-frame"
               data-parallax="0.15"
               src="/images/about.webp"
-              width="1178"
-              height="1972"
-              alt="Developer workspace with concept art sketches"
+              width="768"
+              height="1024"
+              alt="The owner of Arques Studios standing beside a panda statue at a zoo"
               loading="lazy"
               decoding="async"
             />
@@ -182,7 +178,6 @@ function App() {
         <section id="contact" className="contact" aria-label="Contact Arques Studios">
           <div className="contact-card" data-animate="">
             <h2>Contact Us</h2>
-            <p>Have a question or want to work together? Reach out.</p>
             <div className="contact-links">
               <a
                 href="mailto:support@arquesstudios.com"
