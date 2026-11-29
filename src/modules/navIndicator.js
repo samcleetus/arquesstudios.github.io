@@ -11,7 +11,7 @@ export function initNavIndicator() {
     return undefined;
   }
 
-  let activeLink = navLinks[0];
+  let activeLink = null;
   let frameId = 0;
 
   const moveIndicator = (link) => {
@@ -28,8 +28,6 @@ export function initNavIndicator() {
     });
   };
 
-  moveIndicator(activeLink);
-
   const linkHandlers = navLinks.map((link) => {
     const onMouseEnter = () => moveIndicator(link);
     const onFocus = () => moveIndicator(link);
@@ -43,8 +41,13 @@ export function initNavIndicator() {
     return { link, onMouseEnter, onFocus, onClick };
   });
 
-  const onMouseLeave = () => moveIndicator(activeLink);
-  const onResize = () => moveIndicator(activeLink);
+  const onMouseLeave = () => {
+    if (activeLink) moveIndicator(activeLink);
+    else indicator.style.opacity = '0';
+  };
+  const onResize = () => {
+    if (activeLink) moveIndicator(activeLink);
+  };
   nav.addEventListener('mouseleave', onMouseLeave);
   window.addEventListener('resize', onResize, { passive: true });
 

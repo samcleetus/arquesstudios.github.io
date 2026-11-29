@@ -17,6 +17,12 @@
     --iron: #2b3a4d;
     --section-padding: clamp(3rem, 8vw, 6rem);
     --container-width: min(1200px, 90vw);
+    --radius-ui: 8px;
+    --type-sm: 0.875rem;
+    --type-body: 1rem;
+    --type-lead: 1.25rem;
+    --type-title: 1.75rem;
+    --type-display: clamp(2.75rem, 5vw, 4rem);
   }
 
   *, *::before, *::after {
@@ -27,14 +33,11 @@
     margin: 0;
     background-color: var(--cream);
     color: var(--dark-blue);
-    font-size: clamp(0.95rem, 1vw + 0.75rem, 1.05rem);
+    font-size: var(--type-body);
     line-height: 1.7;
     min-height: 100vh;
     scroll-behavior: smooth;
     position: relative;
-    /* `clip` contains the overflow without turning body into a scroll container,
-       which `hidden` does — and a scrolling body loses scroll anchoring and some
-       of the compositor's scrolling fast paths. `hidden` first as the fallback. */
     overflow-x: hidden;
     overflow-x: clip;
     scrollbar-gutter: stable;
@@ -49,10 +52,6 @@
       radial-gradient(circle at 15% 20%, rgba(98, 176, 204, 0.22), transparent 40%),
       radial-gradient(circle at 80% 0%, rgba(93, 217, 204, 0.15), transparent 45%),
       repeating-linear-gradient(135deg, rgba(14, 22, 33, 0.035) 0, rgba(14, 22, 33, 0.035) 2px, transparent 2px, transparent 12px),
-      /* Was a second fixed pseudo-element. Folded in as a final background layer:
-         a position:fixed box is its own compositor layer that every scrolling
-         pixel above it has to be composited against, and two cost twice one.
-         Painting order is identical, so this looks the same. */
       radial-gradient(circle at top, rgba(255, 171, 43, 0.2), transparent 45%);
     pointer-events: none;
     z-index: -2;
@@ -69,12 +68,18 @@
     text-decoration: none;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--accent-yellow);
+    outline-offset: 3px;
+  }
+
   h1, h2, h3 {
     font-family: 'Cinzel', 'Georgia', serif;
     line-height: 1.2;
     margin-top: 0;
     color: var(--dark-blue);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
   }
 
   section {
@@ -82,20 +87,49 @@
     position: relative;
   }
 
+  #home, #games, #about, #contact {
+    scroll-margin-top: 5rem;
+  }
 }
 
 @layer components {
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 2000;
+    background: var(--accent-yellow);
+    color: var(--dark-blue);
+    font-size: var(--type-sm);
+    font-weight: 700;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-ui);
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .site-header {
     position: sticky;
     top: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: 0.4rem clamp(1.25rem, 4vw, 3rem);
-    /* Deliberately no backdrop-filter. The header is sticky, so a live blur has to
-       re-sample and re-blur whatever is behind it on every single scroll frame, and
-       the backdrop changes constantly while scrolling so it can never be cached.
-       At 97% opacity the blur was doing almost nothing visible anyway. */
     background: rgba(245, 243, 231, 0.97);
     border-bottom: 1px solid rgba(14, 22, 33, 0.08);
     z-index: 1000;
@@ -106,20 +140,30 @@
     align-items: center;
     gap: 0.5rem;
     z-index: 1001;
+    color: inherit;
   }
 
-  .logo-text h1 {
+  .logo-text h1,
+  .logo-wordmark {
     margin: 0;
-    font-size: clamp(1rem, 1.6vw, 1.35rem);
-    letter-spacing: 0.05em;
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: var(--type-lead);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--dark-blue);
+    white-space: nowrap;
   }
 
   .primary-nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.5rem, 2vw, 1.5rem);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
     position: relative;
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: var(--type-sm);
     font-weight: 600;
+    letter-spacing: 0;
   }
 
   .primary-nav a {
@@ -135,25 +179,18 @@
     color: var(--teal-blue);
   }
 
-  .primary-nav .nav-secondary {
-    font-weight: 500;
-    opacity: 0.8;
-  }
-
   .nav-indicator {
     position: absolute;
     bottom: -0.5rem;
     left: 0;
     width: 0;
     height: 0.2rem;
-    border-radius: 999px;
+    border-radius: var(--radius-ui);
     background: linear-gradient(90deg, var(--accent-amber), var(--accent-yellow));
     transform-origin: left center;
     opacity: 0;
     transition: width 250ms ease, transform 250ms ease, opacity 200ms ease;
   }
-
-  /* ─── Hamburger ─── */
 
   .nav-toggle {
     display: none;
@@ -168,7 +205,7 @@
     cursor: pointer;
     padding: 0.25rem;
     z-index: 1001;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-ui);
     transition: background 200ms ease;
   }
 
@@ -181,7 +218,6 @@
     width: 22px;
     height: 2px;
     background: var(--dark-blue);
-    border-radius: 2px;
     transition: transform 300ms ease, opacity 300ms ease;
     transform-origin: center;
   }
@@ -203,64 +239,75 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.9rem 2.4rem;
-    border-radius: 0;
-    font-family: 'Cinzel', 'Georgia', serif;
-    font-size: 0.85em;
+    padding: 0.75rem 1.35rem;
+    border-radius: var(--radius-ui);
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: var(--type-body);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    border: none;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    border: 2px solid transparent;
     cursor: pointer;
-    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
-    transition: transform 200ms ease, filter 200ms ease;
+    text-align: center;
+    transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, filter 200ms ease;
   }
 
   .button--primary {
     background: var(--accent-yellow);
     color: var(--dark-blue);
+    border-radius: 0;
+    border-color: transparent;
+    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
     filter: drop-shadow(0 8px 20px rgba(255, 171, 43, 0.35));
   }
 
   .button--primary:hover {
     background: rgb(245, 190, 80);
-    transform: translateY(-2px) scale(1.02);
+    transform: translateY(-2px);
     filter: drop-shadow(0 12px 28px rgba(255, 171, 43, 0.55));
   }
 
-  .button--ghost {
-    outline: 2px solid rgba(255, 255, 255, 0.75);
-    outline-offset: -2px;
+  .button--secondary {
     background: transparent;
-    color: #fff;
-    filter: drop-shadow(0 6px 16px rgba(14, 22, 33, 0.25));
+    color: var(--dark-blue);
+    border-color: var(--dark-blue);
   }
 
-  .button--ghost:hover {
-    background: var(--accent-yellow);
-    color: var(--dark-blue);
-    outline-color: transparent;
-    filter: drop-shadow(0 8px 20px rgba(255, 171, 43, 0.4));
+  .button--secondary:hover {
+    background: var(--dark-blue);
+    color: var(--cream);
   }
 
   .hero {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     align-items: center;
-    gap: clamp(2rem, 6vw, 4rem);
     padding: var(--section-padding) clamp(1.5rem, 5vw, 10%);
     min-height: 75vh;
     overflow: hidden;
     position: relative;
   }
 
-  .hero-left,
-  .hero-right {
+  .hero-left {
     position: relative;
     z-index: 5;
+    max-width: 40rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-ui);
+    background: rgba(245, 243, 231, 0.9);
   }
 
   .hero-left p {
-    max-width: 32rem;
+    max-width: 36rem;
+    margin: 0;
+    font-size: var(--type-lead);
+    line-height: 1.45;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
   }
 
   .hero__background {
@@ -271,10 +318,6 @@
     will-change: transform;
   }
 
-  .hero-feature-img {
-    margin: 0;
-  }
-
   .hero__background::after {
     content: "";
     position: absolute;
@@ -283,79 +326,13 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    opacity: 0.85;
+    opacity: 0.92;
     z-index: 1;
   }
 
-
-
   .hero-left h2 {
-    font-size: clamp(2.8rem, 5.5vw, 4.2rem);
-    margin-bottom: 1rem;
-    letter-spacing: 0.02em;
-  }
-
-  #hero-heading {
-    font-family: 'Cinzel Decorative', 'Georgia', serif;
-    letter-spacing: 0.03em;
-  }
-
-  .hero-right img {
-    border-radius: 1.5rem;
-    box-shadow: 0 25px 45px rgba(10, 60, 90, 0.25);
-    animation: float 9s ease-in-out infinite;
-  }
-
-  .floating-orb {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.35;
-    /* No blur: it's a radial gradient that already fades to transparent, so a
-       half-pixel blur was visually undetectable while forcing a filter pass on
-       every frame of an animation that never stops. */
-    animation: drift 12s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .orb-1 {
-    width: 20rem;
-    height: 20rem;
-    background: radial-gradient(circle, rgba(93, 217, 204, 0.45), transparent 65%);
-    top: -4rem;
-    right: 5%;
-  }
-
-  .orb-2 {
-    width: 16rem;
-    height: 16rem;
-    background: radial-gradient(circle, rgba(255, 171, 43, 0.45), transparent 70%);
-    bottom: -6rem;
-    left: 10%;
-    animation-duration: 15s;
-  }
-
-  .orb-3 {
-    width: 18rem;
-    height: 18rem;
-    background: radial-gradient(circle, rgba(98, 176, 204, 0.35), transparent 65%);
-    top: 10%;
-    right: 8%;
-  }
-
-  .battlement-silhouette {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 4rem;
-    background-image: repeating-linear-gradient(
-      90deg,
-      rgba(14, 22, 33, 0.08) 0,
-      rgba(14, 22, 33, 0.08) 2rem,
-      transparent 2rem,
-      transparent 3rem
-    );
-    mask-image: linear-gradient(#000, transparent);
+    font-size: var(--type-display);
+    margin-bottom: 0.85rem;
   }
 
   .weapon-divider {
@@ -370,6 +347,7 @@
   .about {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: center;
     gap: clamp(1.5rem, 5vw, 4rem);
     background: radial-gradient(circle at top, rgba(9, 38, 54, 0.85), rgba(9, 38, 54, 0.75));
     color: #fff;
@@ -377,23 +355,14 @@
   }
 
   .about h2,
-  .games h2 {
-    font-size: clamp(2.25rem, 4vw, 3rem);
+  .games h2,
+  .page-main h1 {
+    font-size: clamp(2.75rem, 4vw, 3rem);
   }
 
-  .about h2 {
+  .about h2,
+  .about p {
     color: #fff;
-  }
-
-  .about-text p:first-of-type::first-letter {
-    font-family: 'Cinzel Decorative', 'Georgia', serif;
-    font-size: 3.8em;
-    font-weight: 700;
-    color: var(--accent-yellow);
-    float: left;
-    line-height: 0.72;
-    padding-right: 0.12em;
-    padding-top: 0.08em;
   }
 
   .about-img {
@@ -401,27 +370,20 @@
   }
 
   .about-img img {
-    max-width: clamp(220px, 40vw, 360px);
+    width: min(100%, 28rem);
     margin-inline: auto;
-    will-change: transform;
-  }
-
-  .fortress-frame {
-    border-radius: 1.25rem;
+    border-radius: 50% 50% 8px 8px / 36px 36px 8px 8px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
   }
 
   .games {
-    background:
-      radial-gradient(circle at 15% 20%, rgba(98, 176, 204, 0.25), transparent 40%),
-      radial-gradient(circle at 80% 0%, rgba(93, 217, 204, 0.18), transparent 45%),
-      repeating-linear-gradient(135deg, rgba(14, 22, 33, 0.04) 0, rgba(14, 22, 33, 0.04) 2px, transparent 2px, transparent 12px),
-      var(--cream);
+    background: transparent;
+    padding-top: clamp(1.5rem, 4vw, 3rem);
   }
 
   .section-heading {
-    max-width: 680px;
+    max-width: 40rem;
     margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
   }
 
@@ -438,342 +400,162 @@
     width: 3.5rem;
     height: 2px;
     background: linear-gradient(90deg, var(--accent-yellow), var(--accent-amber), transparent);
-    border-radius: 1px;
   }
 
   .section-intro {
-    color: rgba(14, 22, 33, 0.8);
+    color: rgba(14, 22, 33, 0.88);
+    font-size: var(--type-lead);
+    margin-bottom: 0;
   }
 
-  /* ─── Arch gallery (Games) ─── */
-
-  .arch-gallery-shell {
-    position: relative;
-    margin-top: clamp(0.25rem, 1vw, 0.75rem);
-    --arch-card-width: clamp(320px, 60vw, 700px);
-    --game-image-height: clamp(220px, 32vw, 360px);
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
   }
 
-  .arch-live {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .arch-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(80vw, 660px);
-    height: 82%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--game-accent, #5dd9cc) 55%, transparent), transparent 72%);
-    filter: blur(40px);
-    opacity: 0.5;
-    z-index: 0;
-    pointer-events: none;
-    transition: background 460ms ease;
-  }
-
-  .arch-gallery {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-    padding-block: clamp(0.5rem, 1.5vw, 1.25rem) clamp(1.75rem, 4vw, 3rem);
-    touch-action: pan-y;
-  }
-
-  .arch-gallery:focus-visible {
-    outline: 2px solid rgba(10, 60, 90, 0.4);
-    outline-offset: 0.25rem;
-    border-radius: 1rem;
-  }
-
-  /* stretch, not flex-end: every arch matches the tallest card, so the arch tops
-     stay level instead of jumping as you cycle between cards of differing length. */
-  .arch-track {
-    display: flex;
-    align-items: stretch;
-    gap: clamp(0.5rem, 2vw, 1.5rem);
-    width: max-content;
-    will-change: transform;
-    transform: translateZ(0);
-  }
-
-  .arch-track.is-snapping .arch-window {
-    transition: none !important;
-  }
-
-  .carousel-control {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid rgba(14, 22, 33, 0.2);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--dark-blue);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 6;
-    transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
-    box-shadow: 0 10px 24px rgba(14, 22, 33, 0.16);
-  }
-
-  .carousel-control:hover,
-  .carousel-control:focus-visible {
-    transform: translateY(-50%) scale(1.04);
-    background: rgba(255, 255, 255, 1);
-  }
-
-  .carousel-control:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  .carousel-control span {
-    font-size: 1.8rem;
-    line-height: 1;
-    margin-top: -0.12rem;
-  }
-
-  .carousel-control--prev {
-    left: clamp(0.25rem, 1.2vw, 0.8rem);
-  }
-
-  .carousel-control--next {
-    right: clamp(0.25rem, 1.2vw, 0.8rem);
-  }
-
-  .arch-window {
-    position: relative;
-    display: flex;
-    flex: 0 0 var(--arch-card-width);
-    width: var(--arch-card-width);
-    transform: scale(0.9);
-    transform-origin: bottom center;
-    opacity: 0.5;
-    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
-    will-change: transform, opacity;
-  }
-
-  .arch-window.is-center {
-    transform: scale(1);
-    opacity: 1;
-    z-index: 2;
-  }
-
-  .arch-window[data-carousel-clone='true'] {
-    pointer-events: none;
-  }
-
-  /* Game card with a curved (arched) top */
-  .arch-card {
-    position: relative;
+  .product-card {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    min-width: 0;
     overflow: hidden;
     color: #fff;
-    padding: clamp(85px, 12vw, 135px) clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.2rem);
     background:
-      linear-gradient(180deg, rgba(36, 51, 68, 0.9), rgba(27, 40, 55, 0.94)),
+      linear-gradient(180deg, rgba(36, 51, 68, 0.94), rgba(27, 40, 55, 0.96)),
       url('/images/texture2.webp');
     background-size: cover, 220px 220px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-top: 3px solid var(--game-accent, var(--accent-yellow));
-    border-radius: 50% 50% 6px 6px / clamp(70px, 10vw, 120px) clamp(70px, 10vw, 120px) 6px 6px;
-    box-shadow: 0 18px 40px rgba(9, 38, 54, 0.3);
+    border-radius: 50% 50% 8px 8px / 36px 36px 8px 8px;
+    box-shadow: 0 18px 40px rgba(9, 38, 54, 0.28);
+    transition: transform 200ms ease;
   }
 
-  /* VERY slight decorative inner frame following the arch */
-  .arch-card::before {
-    content: '';
-    position: absolute;
-    inset: clamp(5px, 0.9vw, 9px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50% 50% 4px 4px / clamp(62px, 9vw, 112px) clamp(62px, 9vw, 112px) 4px 4px;
-    pointer-events: none;
+  .product-card:hover {
+    transform: translateY(-3px);
   }
 
-  .arch-window.is-center .arch-card {
-    box-shadow: 0 26px 58px rgba(9, 38, 54, 0.42);
-    border-color: rgba(255, 255, 255, 0.12);
-    border-top-color: var(--game-accent, var(--accent-yellow));
+  .product-card--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    color: var(--dark-blue);
+    background: #fffdf8;
+    border-color: rgba(14, 22, 33, 0.12);
+    border-top-color: var(--accent-yellow);
   }
 
-  /* Dim the unlit (non-center) cards */
-  .arch-window:not(.is-center) .arch-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 12, 20, 0.5);
-    pointer-events: none;
+  .product-art {
+    aspect-ratio: 16 / 9;
+    background: var(--teal-blue);
+    overflow: hidden;
   }
 
-  .arch-card-head {
+  .product-card--featured .product-art {
+    align-self: stretch;
+    height: auto;
+  }
+
+  .product-card--featured .product-body {
+    justify-content: center;
+  }
+
+  .product-card--featured .product-action {
+    margin-top: 1rem;
+  }
+
+  .product-art img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .product-art--contain img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .product-body {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.5rem;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.35rem;
+    padding: 1.1rem 1.15rem 1.25rem;
   }
 
-  .arch-card-head h3 {
+  .product-body h3 {
     margin: 0;
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    color: #fff;
+    color: inherit;
+    font-size: var(--type-title);
   }
 
-  /* ─── Badges ─── */
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.25rem 0.65rem;
-    border-radius: 0;
-    clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-family: 'Cinzel', 'Georgia', serif;
-    white-space: nowrap;
+  .product-body p {
+    margin: 0;
+    font-size: var(--type-body);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
   }
 
-  .badge--platform {
-    background: rgba(10, 60, 90, 0.1);
-    color: var(--teal-blue);
-    border: 1px solid rgba(10, 60, 90, 0.2);
-  }
-
-  .badge--genre {
-    background: rgba(255, 171, 43, 0.15);
-    color: #7a5000;
-    border: 1px solid rgba(255, 171, 43, 0.3);
-  }
-
-  .badge--coming-soon {
-    background: rgba(93, 217, 204, 0.15);
-    color: #075a54;
-    border: 1px solid rgba(93, 217, 204, 0.4);
-  }
-
-  .arch-card .badge--platform {
-    background: rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.85);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
-
-  .arch-card .badge--genre {
-    background: color-mix(in srgb, var(--game-accent) 22%, transparent);
-    color: var(--game-accent);
-    border-color: color-mix(in srgb, var(--game-accent) 40%, transparent);
-  }
-
-  .arch-card .badge--coming-soon {
-    background: rgba(93, 217, 204, 0.18);
-    color: rgb(93, 217, 204);
-    border-color: rgba(93, 217, 204, 0.3);
+  .product-card--featured .product-body p {
+    color: rgba(14, 22, 33, 0.9);
   }
 
   .game-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-    margin-bottom: 0.6rem;
+    margin: 0.35rem 0 0.15rem;
   }
 
-  .arch-card .game-meta {
-    margin-bottom: 0.9rem;
-  }
-
-  /* Slack from the stretched card height collects above the imagery, keeping the
-     image row anchored at the same height on every card. */
-  .arch-card .game-images {
-    margin-top: auto;
-    padding-top: 1.25rem;
-  }
-
-  .arch-card p {
-    margin: 0 0 0.85rem;
-    line-height: 1.6;
-    font-size: clamp(0.9rem, 1.1vw, 1rem);
-    color: rgba(255, 255, 255, 0.86);
-  }
-
-  .arch-card a {
-    color: var(--game-accent, var(--accent-yellow));
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  /* Game imagery — shown in full (object-fit: contain) */
-  .game-images {
-    display: grid;
-    gap: 0.85rem;
-    margin-top: 1.25rem;
-  }
-
-  /* The figure reserves the full image box up front, so a card's height does not
-     change when its lazy-loaded image swaps in over the placeholder. */
-  .game-images figure {
-    margin: 0;
-    display: flex;
+  .badge {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    height: var(--game-image-height);
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-ui);
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: var(--type-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--cream);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
   }
 
-  .game-images img {
-    width: auto;
-    height: auto;
-    max-height: 100%;
-    object-fit: contain;
+  .product-card--featured .badge {
+    color: var(--teal-blue);
+    background: rgba(10, 60, 90, 0.08);
+    border-color: rgba(10, 60, 90, 0.22);
   }
 
-  .game-images.single {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+  .product-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
   }
 
-  .game-images.single img {
-    max-width: min(100%, 460px);
-  }
-
-  /* One Second's key art is a wide 16:9 panel, so it hits the 460px width cap
-     long before the shared image height — give it more room and lift it off the
-     card's bottom edge. */
-  .arch-window[data-game='one-second'] .game-images.single img {
-    max-width: min(100%, 540px);
-  }
-
-  .arch-window[data-game='one-second'] .arch-card .game-images {
-    margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
-  }
-
-  .game-images.ascata-gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .game-images.ascata-gallery img {
-    max-width: 100%;
+  .status-label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-ui);
+    background: var(--accent-amber);
+    color: var(--dark-blue);
+    font-size: var(--type-sm);
+    font-weight: 700;
+    line-height: 1.4;
   }
 
   .contact {
-    background: 
+    background:
       linear-gradient(135deg, rgba(9, 38, 54, 0.8), rgba(9, 38, 54, 0.9)),
       url('/images/Contact.webp');
     background-size: cover;
@@ -783,14 +565,13 @@
   }
 
   .contact-card {
-    max-width: 560px;
+    max-width: 36rem;
     margin: 0 auto;
     padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-radius: 1.5rem;
-    background: rgba(9, 38, 54, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-ui);
+    background: rgba(9, 38, 54, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-    contain: paint;
   }
 
   .contact-card h2,
@@ -798,9 +579,9 @@
     color: #fff;
   }
 
-  .contact-card a {
-    color: rgb(251, 198, 92);
-    font-weight: 600;
+  .contact-card p {
+    font-size: var(--type-lead);
+    margin-bottom: 0;
   }
 
   .contact-links {
@@ -824,26 +605,18 @@
     transform: translateX(3px);
   }
 
-  .contact-link svg {
-    flex-shrink: 0;
-    opacity: 0.9;
-  }
-
-  /* ─── Footer ─── */
-
   .site-footer {
     background: var(--teal-blue);
-    border-top: none;
-    color: rgba(245, 243, 231, 0.75);
+    color: #d7e4ea;
     padding: 2.5rem clamp(1.5rem, 5vw, 10%) 2rem;
   }
 
   .footer-inner {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 1.5rem 2rem;
     margin-bottom: 2rem;
   }
 
@@ -853,8 +626,8 @@
     gap: 0.5rem;
     font-family: 'Cinzel', 'Georgia', serif;
     font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.06em;
+    font-size: var(--type-body);
+    letter-spacing: 0.04em;
     color: var(--cream);
   }
 
@@ -862,14 +635,13 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    font-size: 0.9rem;
-    font-weight: 500;
+    gap: 0.4rem 1.15rem;
+    font-size: var(--type-body);
+    font-weight: 600;
   }
 
   .footer-nav a {
-    color: rgba(245, 243, 231, 0.65);
-    opacity: 1;
+    color: var(--cream);
     transition: color 200ms ease;
   }
 
@@ -877,48 +649,22 @@
     color: var(--accent-yellow);
   }
 
-  .footer-social {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .footer-social a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(245, 243, 231, 0.7);
-    transition: background 200ms ease, color 200ms ease, transform 200ms ease;
-  }
-
-  .footer-social a:hover {
-    background: var(--accent-yellow);
-    color: var(--dark-blue);
-    transform: translateY(-2px);
-  }
-
   .footer-copy {
     text-align: center;
-    font-size: 0.82rem;
-    color: rgba(245, 243, 231, 0.38);
+    font-size: var(--type-sm);
+    color: #d7e4ea;
     margin: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
     padding-top: 1.25rem;
   }
 
-  /* ─── Scroll-to-top ─── */
-
   .scroll-top {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
+    bottom: 1.5rem;
+    right: 1.5rem;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 50%;
+    border-radius: var(--radius-ui);
     background: var(--teal-blue);
     color: #fff;
     border: none;
@@ -945,50 +691,110 @@
     transform: translateY(-2px);
   }
 
+  body.page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.page #site-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-main {
+    width: min(44rem, 92vw);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  }
+
+  .page-main h2 {
+    font-size: var(--type-title);
+    margin-top: 2rem;
+  }
+
+  .page-main p,
+  .page-main li {
+    font-size: var(--type-body);
+  }
+
+  .page-main a:not(.button) {
+    color: var(--teal-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .lede {
+    font-size: var(--type-lead);
+    max-width: 40rem;
+  }
+
+  .notice {
+    background: rgba(255, 171, 43, 0.18);
+    border: 1px solid rgba(122, 80, 0, 0.35);
+    border-radius: var(--radius-ui);
+    padding: 1rem 1.15rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .notice p:last-child {
+    margin-bottom: 0;
+  }
+
+  .press-list,
+  .publication-list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .press-list li,
+  .publication-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(14, 22, 33, 0.08);
+    border-radius: var(--radius-ui);
+    padding: 1rem 1.1rem;
+  }
+
+  .publication-card h2,
+  .press-list h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .page-main .button {
+    margin-top: 0.85rem;
+  }
+
+  .press-logo {
+    width: 8rem;
+    height: auto;
+    margin: 0.5rem 0 1rem;
+  }
+
   html.perf-lite body::before {
     opacity: 0.55;
-  }
-
-  html.perf-lite .arch-glow {
-    animation: none;
-    filter: blur(26px);
-    opacity: 0.4;
-  }
-
-  html.perf-lite .floating-orb,
-  html.perf-lite .hero-right img {
-    animation: none;
   }
 }
 
 @layer utilities {
-  [data-animate] {
+  html.js [data-animate] {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
     transition: opacity 600ms ease, transform 600ms ease;
   }
 
-  [data-animate].visible {
+  html.js [data-animate].visible,
+  html.reduce-motion [data-animate] {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes drift {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(20px, -15px) scale(1.05);
+@media (max-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1000,14 +806,11 @@
   .primary-nav {
     position: fixed;
     inset: 0;
-    /* No backdrop-filter: at 97% opacity nothing behind this panel is visible, so
-       the blur only ever cost a full-viewport filter pass on a fixed layer that
-       stays in the tree even while the menu is closed. */
     background: rgba(9, 38, 54, 0.97);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2.5rem;
+    gap: 1.75rem;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);
@@ -1022,19 +825,13 @@
   }
 
   .primary-nav a {
-    font-size: 1.6rem;
-    color: rgba(255, 255, 255, 0.9);
-    padding: 0.25rem 0;
+    font-size: var(--type-title);
+    color: rgba(255, 255, 255, 0.92);
   }
 
   .primary-nav a:hover,
   .primary-nav a.active {
     color: rgb(251, 198, 92);
-  }
-
-  .primary-nav .nav-secondary {
-    font-size: 1rem;
-    opacity: 0.55;
   }
 
   .nav-indicator {
@@ -1047,41 +844,44 @@
     text-align: center;
   }
 
-  .hero-right img,
-  .about-img img {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: end;
+  }
+
+  .hero__background {
+    inset: 0;
+  }
+
+  .hero__background::after {
+    background-position: 82% 40%;
+  }
+
+  .hero-left {
+    text-align: left;
     margin-inline: auto;
   }
 
-  .arch-gallery-shell {
-    padding-bottom: 3.6rem;
-    --arch-card-width: min(90vw, 560px);
-  }
-
-  .carousel-control {
-    top: auto;
-    bottom: 0;
-    transform: none;
-  }
-
-  .carousel-control:hover,
-  .carousel-control:focus-visible {
-    transform: scale(1.04);
-  }
-
-  .carousel-control--prev {
-    left: calc(50% - 3.5rem);
-  }
-
-  .carousel-control--next {
-    right: calc(50% - 3.5rem);
+  .hero-actions {
+    justify-content: flex-start;
   }
 
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-grid,
+  .product-card--featured {
+    grid-template-columns: 1fr;
   }
 
+  .product-action .button {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1090,5 +890,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .product-card:hover,
+  .scroll-top:hover,
+  .button--primary:hover {
+    transform: none;
   }
 }
