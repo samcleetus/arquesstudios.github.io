@@ -3,27 +3,19 @@ import { initNavIndicator } from './modules/navIndicator.js';
 import { initScrollReveal } from './modules/scrollReveal.js';
 import { initParallax } from './modules/parallax.js';
 import { initMobileNav } from './modules/mobileNav.js';
-import GamesCarousel from './components/GamesCarousel.jsx';
+import ProductGrid from './components/ProductGrid.jsx';
 
 function WeaponDivider() {
-  // Arrow: tip at top, shaft below — centered at origin
   const arrow = 'M0,-10 L4,-4 L2,-4 L2,10 L-2,10 L-2,-4 L-4,-4 Z';
-  // Dagger: tapered blade tip at top, handle below — centered at origin
-  const dagger = 'M0,-9 L2.5,-2 L1.5,-2 L1.5,9 L-1.5,9 L-1.5,-2 L-2.5,-2 Z';
-  // Sword: blade up, crossguard centered on line (y=±1), handle below
-  const sword = 'M0,-12 L1.5,-12 L1.5,-1 L7,-1 L7,1 L1.5,1 L1.5,10 L-1.5,10 L-1.5,1 L-7,1 L-7,-1 L-1.5,-1 L-1.5,-12 Z';
-
   const fill = 'rgba(255,171,43,0.72)';
 
   return (
     <div className="weapon-divider" aria-hidden="true" role="presentation">
       <svg width="100%" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <pattern id="wp" x="0" y="0" width="180" height="40" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="20" x2="180" y2="20" stroke="rgba(255,171,43,0.18)" strokeWidth="1" />
-            <path d={arrow}  transform="translate(30,20)"  fill={fill} />
-            <path d={dagger} transform="translate(90,20)"  fill={fill} />
-            <path d={sword}  transform="translate(150,20)" fill={fill} />
+          <pattern id="wp" x="0" y="0" width="120" height="40" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="20" x2="120" y2="20" stroke="rgba(255,171,43,0.18)" strokeWidth="1" />
+            <path d={arrow} transform="translate(60,20)" fill={fill} />
           </pattern>
         </defs>
         <rect width="100%" height="40" fill="url(#wp)" />
@@ -65,6 +57,47 @@ function initScrollTop() {
   };
 }
 
+function MailIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
 function App() {
   useEffect(() => {
     const cleanupFns = [
@@ -82,20 +115,23 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#site-content">
+        Skip to content
+      </a>
       <header className="site-header" data-defense="outer">
-        <div className="logo" aria-label="Arques Studios">
+        <a className="logo" href="#home">
           <img
             src="/images/ArquesStudios.webp"
             width="64"
             height="64"
-            alt="Arques Studios Logo"
+            alt=""
             decoding="async"
             fetchPriority="high"
           />
           <div className="logo-text">
             <h1>Arques Studios</h1>
           </div>
-        </div>
+        </a>
         <button
           type="button"
           className="nav-toggle"
@@ -107,18 +143,10 @@ function App() {
           <span className="hamburger-bar" />
           <span className="hamburger-bar" />
         </button>
-        <nav
-          id="primary-nav"
-          className="primary-nav"
-          data-nav=""
-          role="navigation"
-          aria-label="Primary"
-        >
-          <a href="#home">Home</a>
-          <a href="#games">Games</a>
+        <nav id="primary-nav" className="primary-nav" data-nav="" aria-label="Primary">
+          <a href="#games">Work</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
-          <a href="publications.html">Publications</a>
           <span className="nav-indicator" aria-hidden="true" />
         </nav>
       </header>
@@ -128,82 +156,71 @@ function App() {
           <div className="hero__background" aria-hidden="true" data-parallax="0.25" />
           <div className="hero-left" data-animate="">
             <h2 id="hero-heading">Worlds built to last.</h2>
-            <p>One developer. Multiple worlds. Infinite stories.</p>
-            <a href="#games" className="button button--primary">
-              Start Playing
-            </a>
+            <p>
+              A solo studio making games, tools, and The Flower Shop — virtual bouquets you send by
+              text.
+            </p>
+            <div className="hero-actions">
+              <a
+                className="button button--primary"
+                href="https://arques-studios.itch.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Play our games
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a className="button button--secondary" href="#games">
+                See the work
+              </a>
+            </div>
           </div>
         </main>
 
         <WeaponDivider />
 
-        <GamesCarousel />
+        <ProductGrid />
 
-        <WeaponDivider />
-
-        <section id="about" className="about" aria-label="About Arques Studios" data-defense="inner">
-          <div className="floating-orb orb-3" aria-hidden="true" />
+        <section id="about" className="about" aria-labelledby="about-heading" data-defense="inner">
           <div className="about-text" data-animate="">
-            <h2>About</h2>
+            <h2 id="about-heading">About</h2>
             <p>
-              As a solo game developer, I founded Arques Studios as a means through which to build worlds
-              and tell stories through gameplay. Every detail, from concept and code to design and marketing,
-              is crafted with care to bring unique ideas to life.
+              I&apos;m Sam Cleetus. Arques Studios is my solo studio. I make games, small tools, and
+              The Flower Shop — a virtual bouquet you build, write a card for, and send by text or
+              link.
             </p>
             <p>
-              Inspired by the Chateau d&apos;Arques, a symbol of enduring craftsmanship, resilience, and
-              artistry, I strive to create games built with the same precision and imagination. Whether
-              through vibrant worlds or memorable characters, my goal is to craft stories that stay with
-              players long after the game ends and experiences that stand the test of time.
-            </p>
-            <p>
-              I&apos;m excited to keep building one game at a time.
+              The name comes from the Château d&apos;Arques, a place built to last. That is the
+              standard I want the work to meet. The Flower Shop is live now. Sending is free. No app
+              to install.
             </p>
             <a href="#contact" className="button button--primary">
-              Contact Us
+              Get in touch
             </a>
           </div>
           <div className="about-img" data-animate="">
             <img
-              className="fortress-frame"
-              data-parallax="0.15"
-              src="/images/about.webp"
-              width="1178"
-              height="1972"
-              alt="Developer workspace with concept art sketches"
+              src="/images/about-sam.webp"
+              width="768"
+              height="760"
+              alt="Sam Cleetus standing next to a panda statue at a zoo, giving a thumbs up"
               loading="lazy"
               decoding="async"
             />
           </div>
         </section>
 
-        <WeaponDivider />
-
-        <section id="contact" className="contact" aria-label="Contact Arques Studios">
+        <section id="contact" className="contact" aria-labelledby="contact-heading">
           <div className="contact-card" data-animate="">
-            <h2>Contact Us</h2>
-            <p>Have a question or want to work together? Reach out.</p>
+            <h2 id="contact-heading">Get in touch</h2>
+            <p>Have a question? Email me, or find the studio on Instagram.</p>
             <div className="contact-links">
               <a
                 href="mailto:support@arquesstudios.com"
                 className="contact-link"
                 aria-label="Email Arques Studios"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
+                <MailIcon />
                 support@arquesstudios.com
               </a>
               <a
@@ -213,22 +230,7 @@ function App() {
                 className="contact-link"
                 aria-label="Arques Studios on Instagram"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
+                <InstagramIcon />
                 @arquesstudios
               </a>
             </div>
@@ -243,64 +245,40 @@ function App() {
                 width="36"
                 height="36"
                 alt=""
-                aria-hidden="true"
                 loading="lazy"
                 decoding="async"
               />
               <span>Arques Studios</span>
             </div>
-            <nav className="footer-nav" aria-label="Footer navigation">
-              <a href="#home">Home</a>
-              <a href="#games">Games</a>
+            <nav className="footer-nav" aria-label="Footer">
+              <a href="#games">Work</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
-              <a href="publications.html">Publications</a>
-              <a href="privacy.html" rel="noopener">
-                Privacy
-              </a>
+              <a href="/press.html">Press</a>
+              <a href="/publications.html">Design notes</a>
+              <a href="/privacy.html">Privacy</a>
+              <a href="/terms.html">Terms</a>
             </nav>
-            <div className="footer-social">
+            <nav className="footer-nav" aria-label="Elsewhere">
+              <a href="https://arques-studios.itch.io/" target="_blank" rel="noopener noreferrer">
+                itch.io
+              </a>
+              <a
+                href="https://apps.apple.com/us/app/ascata/id6751079885"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                App Store
+              </a>
               <a
                 href="https://www.instagram.com/arquesstudios"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Arques Studios on Instagram"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
+                Instagram
               </a>
-              <a href="mailto:support@arquesstudios.com" aria-label="Email Arques Studios">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </a>
-            </div>
+              <a href="mailto:support@arquesstudios.com">Email</a>
+            </nav>
           </div>
           <p className="footer-copy">&copy; 2026 Arques Studios. All rights reserved.</p>
         </footer>

@@ -2,200 +2,98 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Publications | Arques Studios</title>
-  <meta name="description" content="White papers and publications from Arques Studios, an independent game studio, including the Cent Isle white paper on teaching financial literacy through games." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design notes | Arques Studios</title>
+  <meta name="description" content="Design notes from Arques Studios, including the Cent Isle white paper." />
   <link rel="canonical" href="https://www.arquesstudios.com/publications.html" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arques Studios" />
+  <meta property="og:title" content="Design notes | Arques Studios" />
+  <meta property="og:description" content="Design notes from Arques Studios, including the Cent Isle white paper." />
+  <meta property="og:url" content="https://www.arquesstudios.com/publications.html" />
+  <meta property="og:image" content="https://www.arquesstudios.com/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Design notes | Arques Studios" />
+  <meta name="twitter:description" content="Design notes from Arques Studios, including the Cent Isle white paper." />
+  <meta name="twitter:image" content="https://www.arquesstudios.com/og.jpg" />
+  <meta name="twitter:url" content="https://www.arquesstudios.com/publications.html" />
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/main.css" />
-  <style>
-    body {
-      display: flex;
-      flex-direction: column;
-    }
-
-    main {
-      width: min(980px, 92vw);
-      margin: 0 auto;
-      padding: var(--section-padding) clamp(1.5rem, 5vw, 10%);
-      flex: 1;
-    }
-
-    .publications-title {
-      margin: 0;
-      font-size: clamp(2.5rem, 5.8vw, 4.1rem);
-      letter-spacing: -0.02em;
-    }
-
-    .lede {
-      max-width: 40rem;
-    }
-
-    .publication-list {
-      margin-top: 2rem;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .publication-card {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 1.25rem;
-      padding: 1.2rem;
-      box-shadow: 0 14px 30px rgba(14, 22, 33, 0.08);
-      border: 1px solid rgba(14, 22, 33, 0.07);
-    }
-
-    .publication-card h2 {
-      margin-bottom: 0.5rem;
-      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-    }
-
-    .publication-card p {
-      margin: 0;
-      color: rgba(14, 22, 33, 0.86);
-    }
-
-    .publications-home-button {
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 900px) {
-      .site-header {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-    }
-  </style>
 </head>
-<body>
-  <header class="site-header" data-defense="outer">
-    <div class="logo" aria-label="Arques Studios">
-      <img
-        src="/images/ArquesStudios.webp"
-        width="64"
-        height="64"
-        alt="Arques Studios Logo"
-        decoding="async"
-        loading="lazy"
-      />
-      <div class="logo-text">
-        <h1>Arques Studios</h1>
-      </div>
-    </div>
-    <button
-      type="button"
-      class="nav-toggle"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-    >
+<body class="page">
+  <a class="skip-link" href="#site-content">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/">
+      <img src="/images/ArquesStudios.webp" width="64" height="64" alt="" decoding="async" />
+      <div class="logo-text"><p class="logo-wordmark">Arques Studios</p></div>
+    </a>
+    <button type="button" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
     </button>
-    <nav id="primary-nav" class="primary-nav" data-nav="" role="navigation" aria-label="Primary">
-      <a href="index.html#home">Home</a>
-      <a href="index.html#games">Games</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-      <a href="publications.html" class="active">Publications</a>
-      <span class="nav-indicator" aria-hidden="true"></span>
+    <nav id="primary-nav" class="primary-nav" data-nav="" aria-label="Primary">
+      <a href="/#games">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </header>
-
-  <main>
-    <h2 class="publications-title">Publications</h2>
-    <p class="lede">This page is dedicated to articles, announcements, and long-form updates from Arques Studios.</p>
-
-    <ul class="publication-list">
-      <li class="publication-card">
-        <h2>Cent Isle — White Paper</h2>
-        <p>An in-depth look at the world, design philosophy, and systems behind Cent Isle.</p>
-        <a
-          href="/publications/Cent%20Isle%20White%20Paper.pdf"
-          class="button button--primary"
-          style="margin-top:1rem; padding:0.6rem 1.6rem; font-size:0.95rem;"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Read White Paper</a>
-      </li>
-    </ul>
-
-    <a href="index.html" class="button button--primary publications-home-button">Home</a>
-  </main>
-
-  <script>
-    (function () {
-      const toggle = document.querySelector('.nav-toggle');
-      const nav = document.querySelector('[data-nav]');
-      if (!toggle || !nav) return;
-
-      const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-      let lastFocused = null;
-
-      const open = () => {
-        lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        nav.classList.add('is-open');
-        toggle.classList.add('is-active');
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Close navigation menu');
-        document.body.style.overflow = 'hidden';
-        const first = nav.querySelector(focusableSelector);
-        if (first instanceof HTMLElement) first.focus();
-      };
-
-      const close = () => {
-        nav.classList.remove('is-open');
-        toggle.classList.remove('is-active');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open navigation menu');
-        document.body.style.overflow = '';
-        if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
-        else toggle.focus();
-        lastFocused = null;
-      };
-
-      toggle.addEventListener('click', () => nav.classList.contains('is-open') ? close() : open());
-      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-
-      document.addEventListener('keydown', (e) => {
-        if (!nav.classList.contains('is-open')) return;
-        if (e.key === 'Escape') { close(); return; }
-        if (e.key !== 'Tab') return;
-        const focusable = Array.from(nav.querySelectorAll(focusableSelector));
-        if (!focusable.length) { e.preventDefault(); return; }
-        const first = focusable[0], last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      });
-
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 900 && nav.classList.contains('is-open')) close();
-      }, { passive: true });
-
-      const indicator = nav.querySelector('.nav-indicator');
-      const activeLink = nav.querySelector('a.active');
-      if (!indicator || !activeLink) return;
-
-      const moveIndicator = (link) => {
-        const navRect = nav.getBoundingClientRect();
-        const linkRect = link.getBoundingClientRect();
-        indicator.style.width = `${linkRect.width}px`;
-        indicator.style.transform = `translate3d(${linkRect.left - navRect.left}px, 0, 0)`;
-        indicator.style.opacity = '1';
-      };
-
-      moveIndicator(activeLink);
-      window.addEventListener('resize', () => moveIndicator(activeLink), { passive: true });
-    })();
-  </script>
+  <div id="site-content">
+    <main class="page-main">
+      <h1>Design notes</h1>
+      <p class="lede">Notes from the studio. The Cent Isle white paper is here.</p>
+      <ul class="publication-list">
+        <li class="publication-card">
+          <h2>Cent Isle — White Paper</h2>
+          <p>An in-depth look at the world, design philosophy, and systems behind Cent Isle.</p>
+          <a class="button button--primary" href="/publications/Cent%20Isle%20White%20Paper.pdf">Read the white paper</a>
+        </li>
+      </ul>
+      <p><a href="/press.html">Press</a></p>
+      <a class="button button--primary" href="/">Back to Arques Studios</a>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/images/ArquesStudios.webp" width="36" height="36" alt="" decoding="async" />
+          <span>Arques Studios</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/#games">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+          <a href="/press.html">Press</a>
+          <a href="/publications.html" aria-current="page">Design notes</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </nav>
+      </div>
+      <p class="footer-copy">&copy; 2026 Arques Studios. All rights reserved.</p>
+    </footer>
+  </div>
+  <noscript>
+    <style>
+      @media (max-width: 900px) {
+        .nav-toggle { display: none !important; }
+        .primary-nav {
+          position: static !important;
+          opacity: 1 !important;
+          pointer-events: auto !important;
+          transform: none !important;
+          background: transparent !important;
+          flex-direction: row !important;
+          flex-wrap: wrap;
+          gap: 0.75rem 1rem !important;
+        }
+        .primary-nav a { font-size: 0.875rem !important; color: #0e1621 !important; }
+      }
+    </style>
+  </noscript>
+  <script type="module" src="/src/staticNav.js"></script>
 </body>
 </html>

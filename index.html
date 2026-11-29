@@ -10,28 +10,38 @@
 
     gtag('config', 'G-MEF0GKC54W');
   </script>
-  
+
+  <script>
+    document.documentElement.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('reduce-motion');
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Arques Studios is an independent game studio crafting stylish, story-rich games for PC, console, and mobile, including One Second: Issue #1, Handborne, The Sanctuary, Ascata, Cent Isle, and Crownlands." />
-  <meta name="keywords" content="Arques Studios, indie game studio, independent game developer, indie games, video games, PC games, console games, mobile games, iOS games, story-rich games, narrative games, platformer, One Second, One Second: Issue #1, Handborne, The Sanctuary, Ascata, Cent Isle, Crownlands, MotionCore, gesture-controlled game, webcam game, financial literacy game, fantasy world builder, dungeon master tools" />
+  <meta name="description" content="Arques Studios is a solo studio making games, tools, and The Flower Shop — virtual bouquets you send by text or link. Sending is free. No app to install." />
+  <meta name="keywords" content="Arques Studios, Sam Cleetus, The Flower Shop, virtual bouquet, games, tools, Ascata, Saber, One Second, Cent Isle, Crownlands, itch.io" />
   <meta name="author" content="Arques Studios" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.arquesstudios.com/" />
 
-  <!-- Link previews (Discord, iMessage, X, Facebook, etc.) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Arques Studios" />
-  <meta property="og:title" content="Arques Studios | Independent Game Studio" />
-  <meta property="og:description" content="An independent game studio crafting stylish, story-rich games for PC, console, and mobile." />
+  <meta property="og:title" content="Arques Studios | Games and playful apps" />
+  <meta property="og:description" content="A solo studio making games, tools, and The Flower Shop — virtual bouquets you send by text." />
   <meta property="og:url" content="https://www.arquesstudios.com/" />
-  <meta property="og:image" content="https://www.arquesstudios.com/images/Background.webp" />
+  <meta property="og:image" content="https://www.arquesstudios.com/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arques Studios logo and castle illustration with the line Worlds built to last." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Arques Studios | Independent Game Studio" />
-  <meta name="twitter:description" content="An independent game studio crafting stylish, story-rich games for PC, console, and mobile." />
-  <meta name="twitter:image" content="https://www.arquesstudios.com/images/Background.webp" />
+  <meta name="twitter:title" content="Arques Studios | Games and playful apps" />
+  <meta name="twitter:description" content="A solo studio making games, tools, and The Flower Shop — virtual bouquets you send by text." />
+  <meta name="twitter:image" content="https://www.arquesstudios.com/og.jpg" />
+  <meta name="twitter:image:alt" content="Arques Studios logo and castle illustration with the line Worlds built to last." />
+  <meta name="twitter:url" content="https://www.arquesstudios.com/" />
 
-  <!-- Structured data: lets Google show the studio name, logo, and socials in results. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,10 +51,17 @@
         "@id": "https://www.arquesstudios.com/#organization",
         "name": "Arques Studios",
         "url": "https://www.arquesstudios.com/",
-        "logo": "https://www.arquesstudios.com/favicon.png",
+        "logo": "https://www.arquesstudios.com/logo-512.png",
         "email": "support@arquesstudios.com",
-        "description": "Independent game studio crafting stylish, story-rich games for PC, console, and mobile.",
-        "sameAs": ["https://www.instagram.com/arquesstudios"]
+        "description": "A solo studio making games, tools, and The Flower Shop — virtual bouquets you send by text or link.",
+        "founder": {
+          "@type": "Person",
+          "name": "Sam Cleetus"
+        },
+        "sameAs": [
+          "https://www.instagram.com/arquesstudios",
+          "https://arques-studios.itch.io/"
+        ]
       },
       {
         "@type": "WebSite",
@@ -56,39 +73,39 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- The hero backdrop is a CSS background, so the browser can't discover it until
-       the stylesheet has parsed. Preloading it starts the fetch in the first round trip. -->
   <link rel="preload" as="image" href="/images/Background.webp" fetchpriority="high" />
-  <!-- Loaded as print, then promoted: the fonts are display=swap anyway, so blocking
-       first paint on a third-party round trip buys nothing. -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@400;600;700&display=swap"
     rel="stylesheet"
     media="print"
     onload="this.media='all'"
   />
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet" />
   </noscript>
-  <title>Arques Studios | Independent Game Studio</title>
+  <title>Arques Studios | Games and playful apps</title>
 </head>
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.js"></script>
   <noscript>
     <h1>Arques Studios</h1>
-    <p>Arques Studios is an independent game studio crafting stylish, story-rich games for PC, console, and mobile.</p>
-    <h2>Our Games</h2>
+    <p>A solo studio making games, tools, and The Flower Shop — virtual bouquets you send by text. Sending is free. No app to install.</p>
+    <p><a href="https://arques-studios.itch.io/">Play our games on itch.io</a></p>
+    <h2>Games and other work</h2>
     <ul>
+      <li><strong>The Flower Shop</strong> (Web): You build a virtual bouquet, write a card, and send it by text or link. Sending is free. No app to install. <a href="https://flowershop.arquesstudios.com">Visit The Flower Shop</a>.</li>
       <li><strong>One Second: Issue #1</strong> (PC &amp; Console, coming soon): a narrative action game set in a living 3D comic book.</li>
       <li><strong>Handborne</strong> (PC): an experimental platformer controlled by hand gestures through an ordinary webcam.</li>
-      <li><strong>The Sanctuary</strong> (macOS): a co-op wildlife rescue clinic simulation. <a href="https://arques-studios.itch.io/the-sanctuary">Play now on itch.io</a>.</li>
-      <li><strong>Ascata</strong> (iOS): an endless vertical platformer, free on the App Store.</li>
-      <li><strong>Cent Isle</strong> (Mobile, coming soon): a financial literacy game about the intuition behind investing.</li>
-      <li><strong>Crownlands</strong> (Web): a procedural fantasy world-building assistant for players and dungeon masters.</li>
+      <li><strong>The Sanctuary</strong> (macOS): a personal co-op wildlife clinic project.</li>
+      <li><strong>Ascata</strong> (iOS): an endless vertical platformer. <a href="https://apps.apple.com/us/app/ascata/id6751079885">Download on the App Store</a>.</li>
+      <li><strong>Cent Isle</strong> (Mobile, coming soon): a financial literacy game about the intuition behind investing. <a href="/publications/Cent%20Isle%20White%20Paper.pdf">Read the white paper</a>.</li>
+      <li><strong>Crownlands</strong> (Web): a procedural map tool for players and dungeon masters. The generator is temporarily unavailable.</li>
+      <li><strong>Saber</strong> (macOS, in development): a downloadable tool for macOS. <a href="https://arques-studios.itch.io/saber">View on itch.io</a>.</li>
     </ul>
     <p>Contact: <a href="mailto:support@arquesstudios.com">support@arquesstudios.com</a></p>
     <p>This site requires JavaScript for the full experience.</p>
