@@ -55,6 +55,10 @@ const GAMES = [
     paragraphs: [
       'An experimental platformer controlled through hand gestures from an ordinary webcam. Walk with two fingers, and jump with the motion of your hand.',
     ],
+    action: {
+      href: 'https://arques-studios.itch.io/handborne',
+      label: 'Play',
+    },
     imageLayoutClass: 'single',
     images: [
       {
@@ -92,6 +96,10 @@ const GAMES = [
     paragraphs: [
       'Run a wildlife rescue clinic with a partner. Treat each patient, then release them back to the wild.',
     ],
+    action: {
+      href: 'https://arques-studios.itch.io/the-sanctuary',
+      label: 'Play',
+    },
     imageLayoutClass: 'single',
     images: [
       {
@@ -162,7 +170,7 @@ const GAMES = [
     ],
     action: {
       href: 'https://arques-studios.itch.io/saber',
-      label: 'Open',
+      label: 'Play',
     },
     imageLayoutClass: 'single',
     images: [
