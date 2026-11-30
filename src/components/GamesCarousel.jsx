@@ -211,18 +211,21 @@ function ArchWindow({ game, isCenter, isClone }) {
         {game.paragraphs?.map((paragraph, index) => (
           <p key={`${game.id}-paragraph-${index}`}>{paragraph}</p>
         ))}
-        {game.action && (
-          <a
-            className="button button--primary card-action"
-            href={game.action.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${game.action.label}: ${game.title}`}
-          >
-            {game.action.label}
-          </a>
-        )}
-        <div className={`game-images ${game.imageLayoutClass}`}>
+        <div className="arch-card-foot">
+          <div className="arch-card-action">
+            {game.action && (
+              <a
+                className="button button--primary card-action"
+                href={game.action.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${game.action.label}: ${game.title}`}
+              >
+                {game.action.label}
+              </a>
+            )}
+          </div>
+          <div className={`game-images ${game.imageLayoutClass}`}>
           {game.images.map((image, index) => (
             <figure key={`${game.id}-image-${index}`}>
               {/* src is set by React, never imperatively: React re-renders these
@@ -245,6 +248,7 @@ function ArchWindow({ game, isCenter, isClone }) {
               />
             </figure>
           ))}
+          </div>
         </div>
       </div>
     </article>

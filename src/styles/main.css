@@ -491,7 +491,7 @@
     position: relative;
     margin-top: clamp(0.25rem, 1vw, 0.75rem);
     --arch-card-width: clamp(300px, 52vw, 620px);
-    --game-image-height: clamp(148px, 18vw, 210px);
+    --game-image-height: clamp(168px, 20vw, 220px);
   }
 
   .arch-live {
@@ -536,12 +536,13 @@
     border-radius: 1rem;
   }
 
-  /* stretch, not flex-end: every arch matches the tallest card, so the arch tops
-     stay level instead of jumping as you cycle between cards of differing length. */
+  /* Stretch so every arch matches the tallest card. The extra room sits between
+     the description and the anchored button, so titles stay at the top and the
+     art stays level. */
   .arch-track {
     display: flex;
-    align-items: flex-start;
-    gap: clamp(0.5rem, 2vw, 1.5rem);
+    align-items: stretch;
+    gap: clamp(1.15rem, 3vw, 2.4rem);
     width: max-content;
     will-change: transform;
     transform: translateZ(0);
@@ -626,14 +627,14 @@
     flex: 1;
     overflow: hidden;
     color: #fff;
-    padding: clamp(46px, 6vw, 64px) clamp(1.15rem, 2.2vw, 1.7rem) clamp(0.9rem, 1.8vw, 1.25rem);
+    padding: clamp(72px, 8vw, 96px) clamp(1.5rem, 3vw, 2.2rem) clamp(1.4rem, 2.6vw, 1.9rem);
     background:
       linear-gradient(180deg, rgba(36, 51, 68, 0.9), rgba(27, 40, 55, 0.94)),
       url('/images/texture2.webp');
     background-size: cover, 220px 220px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-top: 3px solid var(--game-accent, var(--accent-yellow));
-    border-radius: 50% 50% 6px 6px / clamp(38px, 5.5vw, 58px) clamp(38px, 5.5vw, 58px) 6px 6px;
+    border-radius: 50% 50% 6px 6px / clamp(56px, 7vw, 84px) clamp(56px, 7vw, 84px) 6px 6px;
     box-shadow: 0 18px 40px rgba(9, 38, 54, 0.3);
   }
 
@@ -643,7 +644,7 @@
     position: absolute;
     inset: clamp(5px, 0.9vw, 9px);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50% 50% 4px 4px / clamp(32px, 4.8vw, 50px) clamp(32px, 4.8vw, 50px) 4px 4px;
+    border-radius: 50% 50% 4px 4px / clamp(48px, 6.2vw, 74px) clamp(48px, 6.2vw, 74px) 4px 4px;
     pointer-events: none;
   }
 
@@ -667,7 +668,7 @@
     align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.9rem;
   }
 
   .arch-card-head h3 {
@@ -736,25 +737,33 @@
   }
 
   .arch-card .game-meta {
-    margin-bottom: 0.9rem;
-  }
-
-  /* Art sits under the copy. A small gap, not a stretch that opens dead space. */
-  .arch-card .game-images {
-    margin-top: 0.85rem;
-    padding-top: 0;
+    margin-bottom: 1.05rem;
   }
 
   .arch-card p {
-    margin: 0 0 0.45rem;
-    line-height: 1.45;
+    margin: 0;
+    line-height: 1.55;
     font-size: var(--step-body);
     color: rgba(255, 255, 255, 0.86);
   }
 
+  .arch-card-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-top: 1.35rem;
+  }
+
+  .arch-card-action {
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+  }
+
   .arch-card a.card-action {
     align-self: flex-start;
-    margin-top: var(--space-xs);
+    margin-top: 0;
     position: relative;
     z-index: 2;
     color: var(--dark-blue);
@@ -769,26 +778,28 @@
   }
 
   /* Game imagery — shown in full (object-fit: contain) */
-  .game-images {
-    display: grid;
-    gap: 0.6rem;
-    margin-top: 0.75rem;
+  .arch-card .game-images {
+    margin-top: 0;
   }
 
-  /* The figure hugs the art. A shared max-height keeps every picture in the
-     same range without leaving an empty box around a wide image. */
+  .game-images {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0;
+  }
+
   .game-images figure {
     margin: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    height: auto;
+    height: var(--game-image-height);
   }
 
   .game-images img {
     width: auto;
     height: auto;
-    max-height: var(--game-image-height);
+    max-height: 100%;
     object-fit: contain;
   }
 
