@@ -15,8 +15,17 @@
     --soft-shadow: rgba(14, 22, 33, 0.08);
     --stone: #dad3bf;
     --iron: #2b3a4d;
-    --section-padding: clamp(3rem, 8vw, 6rem);
+    --section-padding: clamp(3.5rem, 8vw, 6.5rem);
     --container-width: min(1200px, 90vw);
+    --step-display: clamp(3.05rem, 6.2vw, 5.5rem);
+    --step-title: clamp(2.15rem, 4vw, 3.15rem);
+    --step-heading: clamp(1.6rem, 2.6vw, 2.2rem);
+    --step-body: 1.0625rem;
+    --step-label: 0.9375rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1.25rem;
+    --space-lg: 2rem;
   }
 
   *, *::before, *::after {
@@ -27,8 +36,8 @@
     margin: 0;
     background-color: var(--cream);
     color: var(--dark-blue);
-    font-size: clamp(0.95rem, 1vw + 0.75rem, 1.05rem);
-    line-height: 1.7;
+    font-size: var(--step-body);
+    line-height: 1.65;
     min-height: 100vh;
     scroll-behavior: smooth;
     position: relative;
@@ -110,16 +119,20 @@
 
   .logo-text h1 {
     margin: 0;
-    font-size: clamp(1rem, 1.6vw, 1.35rem);
-    letter-spacing: 0.05em;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
 
   .primary-nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.5rem, 2vw, 1.5rem);
+    gap: clamp(1rem, 2vw, 1.85rem);
     position: relative;
-    font-weight: 600;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: var(--step-label);
+    letter-spacing: 0.04em;
   }
 
   .primary-nav a {
@@ -206,9 +219,9 @@
     padding: 0.9rem 2.4rem;
     border-radius: 0;
     font-family: 'Cinzel', 'Georgia', serif;
-    font-size: 0.85em;
+    font-size: var(--step-label);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     border: none;
     cursor: pointer;
     clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
@@ -227,6 +240,11 @@
     filter: drop-shadow(0 12px 28px rgba(255, 171, 43, 0.55));
   }
 
+  .button:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+
   .button--ghost {
     outline: 2px solid rgba(255, 255, 255, 0.75);
     outline-offset: -2px;
@@ -243,12 +261,11 @@
   }
 
   .hero {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    align-items: center;
-    gap: clamp(2rem, 6vw, 4rem);
-    padding: var(--section-padding) clamp(1.5rem, 5vw, 10%);
-    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 6vw, 8%);
+    min-height: calc(100svh - 4.75rem);
     overflow: hidden;
     position: relative;
   }
@@ -259,8 +276,9 @@
     z-index: 5;
   }
 
-  .hero-left p {
-    max-width: 32rem;
+  .hero .button {
+    font-size: var(--step-body);
+    padding: 1rem 2.1rem;
   }
 
   .hero__background {
@@ -281,18 +299,37 @@
     inset: 0;
     background-image: url('/images/Background.webp');
     background-size: cover;
-    background-position: center;
+    background-position: 62% 30%;
     background-repeat: no-repeat;
-    opacity: 0.85;
+    opacity: 1;
     z-index: 1;
+  }
+
+  .hero__background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 22, 33, 0.22) 0%,
+      rgba(14, 22, 33, 0.04) 34%,
+      rgba(14, 22, 33, 0.3) 62%,
+      rgba(14, 22, 33, 0.84) 100%
+    );
   }
 
 
 
   .hero-left h2 {
-    font-size: clamp(2.8rem, 5.5vw, 4.2rem);
-    margin-bottom: 1rem;
-    letter-spacing: 0.02em;
+    color: var(--cream);
+    font-size: var(--step-display);
+    font-weight: 700;
+    max-width: 9em;
+    margin-bottom: var(--space-md);
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 28px rgba(14, 22, 33, 0.55);
   }
 
   #hero-heading {
@@ -371,14 +408,19 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: clamp(1.5rem, 5vw, 4rem);
-    background: radial-gradient(circle at top, rgba(9, 38, 54, 0.85), rgba(9, 38, 54, 0.75));
+    background:
+      radial-gradient(circle at 18% 0%, rgba(98, 176, 204, 0.16), transparent 42%),
+      linear-gradient(180deg, rgba(7, 28, 42, 0.94), rgba(8, 18, 28, 0.97));
     color: #fff;
     overflow: hidden;
   }
 
   .about h2,
-  .games h2 {
-    font-size: clamp(2.25rem, 4vw, 3rem);
+  .games h2,
+  .contact-card h2 {
+    font-size: var(--step-title);
+    font-weight: 900;
+    letter-spacing: 0.02em;
   }
 
   .about h2 {
@@ -414,15 +456,17 @@
 
   .games {
     background:
-      radial-gradient(circle at 15% 20%, rgba(98, 176, 204, 0.25), transparent 40%),
-      radial-gradient(circle at 80% 0%, rgba(93, 217, 204, 0.18), transparent 45%),
-      repeating-linear-gradient(135deg, rgba(14, 22, 33, 0.04) 0, rgba(14, 22, 33, 0.04) 2px, transparent 2px, transparent 12px),
+      radial-gradient(ellipse at 50% 0%, rgba(14, 22, 33, 0.06), transparent 52%),
+      radial-gradient(ellipse at 50% 100%, rgba(10, 60, 90, 0.18), transparent 48%),
+      radial-gradient(circle at 15% 20%, rgba(98, 176, 204, 0.2), transparent 40%),
+      radial-gradient(circle at 80% 0%, rgba(93, 217, 204, 0.12), transparent 45%),
+      repeating-linear-gradient(135deg, rgba(14, 22, 33, 0.045) 0, rgba(14, 22, 33, 0.045) 2px, transparent 2px, transparent 12px),
       var(--cream);
   }
 
   .section-heading {
     max-width: 680px;
-    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+    margin-bottom: var(--space-md);
   }
 
   .section-heading h2 {
@@ -441,17 +485,13 @@
     border-radius: 1px;
   }
 
-  .section-intro {
-    color: rgba(14, 22, 33, 0.8);
-  }
-
   /* ─── Arch gallery (Games) ─── */
 
   .arch-gallery-shell {
     position: relative;
     margin-top: clamp(0.25rem, 1vw, 0.75rem);
-    --arch-card-width: clamp(320px, 60vw, 700px);
-    --game-image-height: clamp(220px, 32vw, 360px);
+    --arch-card-width: clamp(300px, 52vw, 620px);
+    --game-image-height: clamp(168px, 20vw, 220px);
   }
 
   .arch-live {
@@ -486,7 +526,7 @@
     position: relative;
     z-index: 1;
     overflow: hidden;
-    padding-block: clamp(0.5rem, 1.5vw, 1.25rem) clamp(1.75rem, 4vw, 3rem);
+    padding-block: clamp(0.35rem, 1vw, 0.75rem) clamp(1rem, 2.2vw, 1.6rem);
     touch-action: pan-y;
   }
 
@@ -496,12 +536,13 @@
     border-radius: 1rem;
   }
 
-  /* stretch, not flex-end: every arch matches the tallest card, so the arch tops
-     stay level instead of jumping as you cycle between cards of differing length. */
+  /* Stretch so every arch matches the tallest card. The extra room sits between
+     the description and the anchored button, so titles stay at the top and the
+     art stays level. */
   .arch-track {
     display: flex;
     align-items: stretch;
-    gap: clamp(0.5rem, 2vw, 1.5rem);
+    gap: clamp(1.15rem, 3vw, 2.4rem);
     width: max-content;
     will-change: transform;
     transform: translateZ(0);
@@ -586,14 +627,14 @@
     flex: 1;
     overflow: hidden;
     color: #fff;
-    padding: clamp(85px, 12vw, 135px) clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.2rem);
+    padding: clamp(72px, 8vw, 96px) clamp(1.5rem, 3vw, 2.2rem) clamp(1.4rem, 2.6vw, 1.9rem);
     background:
       linear-gradient(180deg, rgba(36, 51, 68, 0.9), rgba(27, 40, 55, 0.94)),
       url('/images/texture2.webp');
     background-size: cover, 220px 220px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-top: 3px solid var(--game-accent, var(--accent-yellow));
-    border-radius: 50% 50% 6px 6px / clamp(70px, 10vw, 120px) clamp(70px, 10vw, 120px) 6px 6px;
+    border-radius: 50% 50% 6px 6px / clamp(56px, 7vw, 84px) clamp(56px, 7vw, 84px) 6px 6px;
     box-shadow: 0 18px 40px rgba(9, 38, 54, 0.3);
   }
 
@@ -603,7 +644,7 @@
     position: absolute;
     inset: clamp(5px, 0.9vw, 9px);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50% 50% 4px 4px / clamp(62px, 9vw, 112px) clamp(62px, 9vw, 112px) 4px 4px;
+    border-radius: 50% 50% 4px 4px / clamp(48px, 6.2vw, 74px) clamp(48px, 6.2vw, 74px) 4px 4px;
     pointer-events: none;
   }
 
@@ -627,12 +668,13 @@
     align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.9rem;
   }
 
   .arch-card-head h3 {
     margin: 0;
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-size: var(--step-heading);
+    font-weight: 900;
     color: #fff;
   }
 
@@ -644,10 +686,9 @@
     padding: 0.25rem 0.65rem;
     border-radius: 0;
     clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px);
-    font-size: 0.7rem;
+    font-size: var(--step-label);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     font-family: 'Cinzel', 'Georgia', serif;
     white-space: nowrap;
   }
@@ -696,21 +737,39 @@
   }
 
   .arch-card .game-meta {
-    margin-bottom: 0.9rem;
-  }
-
-  /* Slack from the stretched card height collects above the imagery, keeping the
-     image row anchored at the same height on every card. */
-  .arch-card .game-images {
-    margin-top: auto;
-    padding-top: 1.25rem;
+    margin-bottom: 1.05rem;
   }
 
   .arch-card p {
-    margin: 0 0 0.85rem;
-    line-height: 1.6;
-    font-size: clamp(0.9rem, 1.1vw, 1rem);
+    margin: 0;
+    line-height: 1.55;
+    font-size: var(--step-body);
     color: rgba(255, 255, 255, 0.86);
+  }
+
+  .arch-card-foot {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .arch-card-action:not(:empty) {
+    display: flex;
+    align-items: center;
+    margin-top: 1.15rem;
+  }
+
+  .arch-card-action:empty {
+    display: none;
+  }
+
+  .arch-card a.card-action {
+    align-self: flex-start;
+    margin-top: 0;
+    position: relative;
+    z-index: 2;
+    color: var(--dark-blue);
+    text-decoration: none;
   }
 
   .arch-card a {
@@ -721,18 +780,21 @@
   }
 
   /* Game imagery — shown in full (object-fit: contain) */
-  .game-images {
-    display: grid;
-    gap: 0.85rem;
-    margin-top: 1.25rem;
+  .arch-card .game-images {
+    margin-top: auto;
+    padding-top: 1.25rem;
   }
 
-  /* The figure reserves the full image box up front, so a card's height does not
-     change when its lazy-loaded image swaps in over the placeholder. */
+  .game-images {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0;
+  }
+
   .game-images figure {
     margin: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     height: var(--game-image-height);
   }
@@ -750,18 +812,11 @@
   }
 
   .game-images.single img {
-    max-width: min(100%, 460px);
+    max-width: min(100%, 380px);
   }
 
-  /* One Second's key art is a wide 16:9 panel, so it hits the 460px width cap
-     long before the shared image height — give it more room and lift it off the
-     card's bottom edge. */
   .arch-window[data-game='one-second'] .game-images.single img {
-    max-width: min(100%, 540px);
-  }
-
-  .arch-window[data-game='one-second'] .arch-card .game-images {
-    margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+    max-width: min(100%, 460px);
   }
 
   .game-images.ascata-gallery {
@@ -772,9 +827,13 @@
     max-width: 100%;
   }
 
+  .arch-window[data-game='the-sanctuary'] .game-images img {
+    image-rendering: pixelated;
+  }
+
   .contact {
-    background: 
-      linear-gradient(135deg, rgba(9, 38, 54, 0.8), rgba(9, 38, 54, 0.9)),
+    background:
+      linear-gradient(180deg, rgba(8, 18, 28, 0.78), rgba(8, 18, 28, 0.9)),
       url('/images/Contact.webp');
     background-size: cover;
     background-position: center bottom;
@@ -803,11 +862,15 @@
     font-weight: 600;
   }
 
+  .contact-card h2 {
+    margin-bottom: var(--space-md);
+  }
+
   .contact-links {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-    margin-top: 1.25rem;
+    gap: var(--space-sm);
+    margin-top: 0;
   }
 
   .contact-link {
@@ -853,8 +916,8 @@
     gap: 0.5rem;
     font-family: 'Cinzel', 'Georgia', serif;
     font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.06em;
+    font-size: var(--step-label);
+    letter-spacing: 0.04em;
     color: var(--cream);
   }
 
@@ -863,7 +926,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
-    font-size: 0.9rem;
+    font-size: var(--step-label);
     font-weight: 500;
   }
 
@@ -903,8 +966,8 @@
 
   .footer-copy {
     text-align: center;
-    font-size: 0.82rem;
-    color: rgba(245, 243, 231, 0.38);
+    font-size: var(--step-label);
+    color: rgba(245, 243, 231, 0.72);
     margin: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding-top: 1.25rem;
@@ -1041,10 +1104,18 @@
     display: none;
   }
 
-  .hero,
   .about {
     grid-template-columns: 1fr;
     text-align: center;
+  }
+
+  .hero {
+    text-align: center;
+    min-height: calc(100svh - 4.25rem);
+  }
+
+  .hero-left h2 {
+    margin-inline: auto;
   }
 
   .hero-right img,

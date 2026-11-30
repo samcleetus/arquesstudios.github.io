@@ -6,19 +6,35 @@ const CLONE_COUNT = 2;
 
 const GAMES = [
   {
+    id: 'flower-shop',
+    title: 'The Flower Shop',
+    accent: '#d4577f',
+    artLed: true,
+    paragraphs: [
+      'Build a virtual bouquet, write a card, and send it by text or link. Sending is free, and there is no app to install.',
+    ],
+    action: {
+      href: 'https://flowershop.arquesstudios.com',
+      label: 'Open',
+    },
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/flower-shop.webp',
+        width: 997,
+        height: 886,
+        alt: 'Storefront icon for The Flower Shop',
+      },
+    ],
+  },
+  {
     id: 'one-second',
     title: 'One Second: Issue #1',
     accent: '#bf3a5b',
     comingSoon: true,
-    platform: 'PC & Console',
-    genre: 'Narrative Action',
+    artLed: true,
     paragraphs: [
-      <>
-        <strong>One second</strong> is all it takes for disaster to strike - and only you are fast
-        enough to stop it. Race through a living 3D comic book, rescuing civilians, outsmarting
-        criminals, and untangling a chain of split-second threats.
-      </>,
-      'Every choice shapes the crisis - and the final comic page that tells your story.',
+      'Race through a living 3D comic book. One second is all it takes for disaster to strike, and every choice shapes the final page.',
     ],
     imageLayoutClass: 'single',
     images: [
@@ -37,13 +53,12 @@ const GAMES = [
     platform: 'PC',
     genre: 'Platformer',
     paragraphs: [
-      <>
-        <strong>Handborne</strong> is an experimental platformer controlled through physical hand
-        gestures captured by an ordinary webcam. Walk with two fingers. Jump with the motion of your
-        hand.
-      </>,
-      'The game is the first public demonstration of MotionCore, a gesture-input system designed to translate physical movement into responsive gameplay. Handborne exists to test that mechanism in a real game and to explore how new forms of input can inspire new forms of game design.',
+      'An experimental platformer controlled through hand gestures from an ordinary webcam. Walk with two fingers, and jump with the motion of your hand.',
     ],
+    action: {
+      href: 'https://arques-studios.itch.io/handborne',
+      label: 'Play',
+    },
     imageLayoutClass: 'single',
     images: [
       {
@@ -55,24 +70,39 @@ const GAMES = [
     ],
   },
   {
+    id: 'saber',
+    title: 'Saber',
+    accent: '#49c4ff',
+    artLed: true,
+    paragraphs: [
+      'An in-development macOS menu-bar utility that turns your cursor into an energy blade. Circle to capture a screenshot, or slash a file to move it or send it to the Trash.',
+    ],
+    action: {
+      href: 'https://arques-studios.itch.io/saber',
+      label: 'Play',
+    },
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/saber.webp',
+        width: 512,
+        height: 512,
+        alt: 'A blue energy blade on a dark teal glow, the art for Saber',
+      },
+    ],
+  },
+  {
     id: 'the-sanctuary',
     title: 'The Sanctuary',
     accent: '#c0703a',
-    platform: 'macOS',
-    genre: 'Simulation',
+    artLed: true,
     paragraphs: [
-      <>
-        Run a wildlife rescue clinic with a partner! Patients arrive with injuries and needs: grab
-        supplies from the Pantry and Medicine shelves, treat them at the Wash Tub, Exam Table and
-        Heat Lamp, and release them back to the wild before their patience runs out. Talk it
-        through, split the jobs, and earn up to three stars per patient.
-      </>,
-      <>
-        <a href="https://arques-studios.itch.io/the-sanctuary" target="_blank" rel="noopener">
-          <strong>Play now!</strong>
-        </a>
-      </>,
+      'Run a wildlife rescue clinic with a partner. Treat each patient, then release them back to the wild.',
     ],
+    action: {
+      href: 'https://arques-studios.itch.io/the-sanctuary',
+      label: 'Play',
+    },
     imageLayoutClass: 'single',
     images: [
       {
@@ -84,20 +114,36 @@ const GAMES = [
     ],
   },
   {
+    id: 'cent-isle',
+    title: 'Cent Isle',
+    accent: '#d4a820',
+    comingSoon: true,
+    artLed: true,
+    paragraphs: [
+      'A financial literacy game about the intuition behind investing. Each match drops you into a shifting economy of inflation, volatility, and time.',
+    ],
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/Cent-Isle-1.webp',
+        width: 1170,
+        height: 1857,
+        alt: 'Concept art for Cent Isle',
+      },
+    ],
+  },
+  {
     id: 'ascata',
     title: 'Ascata',
     accent: '#f08050',
-    platform: 'iOS',
-    genre: 'Platformer',
+    artLed: true,
     paragraphs: [
-      <>
-        <strong>Ascata</strong> is Arques Studios&apos; debut mobile release - an endless vertical
-        platformer with multiple immersive settings and a wide range of unlockable character skins.
-        Jump through gear-filled factories, vibrant cityscapes, and mysterious forests. Every run
-        offers a fresh and exciting experience.
-      </>,
-      'Download and play for free on the App Store!',
+      'An endless vertical platformer through factories, cityscapes, and forests. Free on the App Store.',
     ],
+    action: {
+      href: 'https://apps.apple.com/us/app/ascata/id6751079885',
+      label: 'App Store',
+    },
     imageLayoutClass: 'ascata-gallery',
     images: [
       {
@@ -115,51 +161,17 @@ const GAMES = [
     ],
   },
   {
-    id: 'cent-isle',
-    title: 'Cent Isle',
-    accent: '#d4a820',
-    comingSoon: true,
-    platform: 'Mobile',
-    genre: 'Educational',
-    paragraphs: [
-      <>
-        <strong>Cent Isle</strong> is a financial literacy game built to teach the intuition behind
-        investing through interactive gameplay.
-      </>,
-      'Each match drops you into a shifting economy where inflation, volatility, and time work against you. Build your portfolio, adapt your strategy, and see how your decisions hold up under real pressure.',
-      'No formulas. No textbooks. Just the instincts you\'ll actually use.',
-    ],
-    imageLayoutClass: 'single',
-    images: [
-      {
-        src: '/images/Cent-Isle-1.webp',
-        width: 1170,
-        height: 1857,
-        alt: 'Concept art for Cent Isle',
-      },
-    ],
-  },
-  {
     id: 'crownlands',
     title: 'Crownlands',
     accent: '#4e9466',
-    platform: 'Web',
-    genre: 'World-Builder',
+    artLed: true,
     paragraphs: [
-      <>
-        <strong>Crownlands</strong> is an experimental world-building assistant for players and
-        dungeon masters who want to bring their fantasy kingdoms to life. By adjusting parameters
-        like geography, climate, and regional tension, Crownlands procedurally assembles a custom
-        map shaped directly by those choices.
-      </>,
-      <>
-        Check out{' '}
-        <a href="https://crownlands.vercel.app/" target="_blank" rel="noopener">
-          <strong>Crownlands</strong>
-        </a>{' '}
-        and build a world of your own!
-      </>,
+      'An experimental world-builder for players and dungeon masters. Adjust geography, climate, and regional tension, and it assembles a map shaped by those choices.',
     ],
+    action: {
+      href: 'https://crownlands.vercel.app/',
+      label: 'Open',
+    },
     imageLayoutClass: 'single',
     images: [
       {
@@ -181,14 +193,16 @@ function getWrappedIndex(index, length) {
 }
 
 function ArchWindow({ game, isCenter, isClone }) {
+  const hidden = isClone || !isCenter;
   return (
     <article
       className={`arch-window${isCenter ? ' is-center' : ''}`}
       data-carousel-card=""
       data-game={game.id}
+      data-art-led={game.artLed ? 'true' : undefined}
       data-carousel-clone={isClone ? 'true' : undefined}
-      aria-hidden={isClone || !isCenter ? 'true' : undefined}
-      inert={isClone ? '' : undefined}
+      aria-hidden={hidden ? 'true' : undefined}
+      inert={hidden ? '' : undefined}
       style={{ '--game-accent': game.accent }}
     >
       <div className="arch-card">
@@ -196,14 +210,30 @@ function ArchWindow({ game, isCenter, isClone }) {
           <h3>{game.title}</h3>
           {game.comingSoon && <span className="badge badge--coming-soon">Coming Soon</span>}
         </header>
-        <div className="game-meta">
-          <span className="badge badge--platform">{game.platform}</span>
-          <span className="badge badge--genre">{game.genre}</span>
-        </div>
-        {game.paragraphs.map((paragraph, index) => (
+        {game.platform && game.genre && (
+          <div className="game-meta">
+            <span className="badge badge--platform">{game.platform}</span>
+            <span className="badge badge--genre">{game.genre}</span>
+          </div>
+        )}
+        {game.paragraphs?.map((paragraph, index) => (
           <p key={`${game.id}-paragraph-${index}`}>{paragraph}</p>
         ))}
-        <div className={`game-images ${game.imageLayoutClass}`}>
+        <div className="arch-card-foot">
+          <div className="arch-card-action">
+            {game.action && (
+              <a
+                className="button button--primary card-action"
+                href={game.action.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${game.action.label}: ${game.title}`}
+              >
+                {game.action.label}
+              </a>
+            )}
+          </div>
+          <div className={`game-images ${game.imageLayoutClass}`}>
           {game.images.map((image, index) => (
             <figure key={`${game.id}-image-${index}`}>
               {/* src is set by React, never imperatively: React re-renders these
@@ -226,6 +256,7 @@ function ArchWindow({ game, isCenter, isClone }) {
               />
             </figure>
           ))}
+          </div>
         </div>
       </div>
     </article>
@@ -396,15 +427,12 @@ function GamesCarousel() {
   };
 
   const activeGame = GAMES[activeRealIndex];
+  const activeDetail = [activeGame.platform, activeGame.genre].filter(Boolean).join(', ');
 
   return (
     <section id="games" className="games" aria-label="Arques Studios Games" data-defense="keep">
       <div className="section-heading" data-animate="">
         <h2>Games</h2>
-        <p className="section-intro">
-          Explore the growing library of Arques Studios. Each project blends narrative, atmosphere,
-          and mechanics to create memorable journeys.
-        </p>
       </div>
 
       <div className="arch-gallery-shell">
@@ -459,7 +487,7 @@ function GamesCarousel() {
       </div>
 
       <p className="arch-live" aria-live="polite">
-        {`${activeGame.title} — ${activeGame.platform}, ${activeGame.genre}`}
+        {activeDetail ? `${activeGame.title} — ${activeDetail}` : activeGame.title}
       </p>
     </section>
   );

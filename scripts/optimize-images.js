@@ -17,8 +17,8 @@ const targetDir = resolve('public/images');
  * Anything not listed here is copied through untouched.
  */
 const BUDGET = {
-  // Hero backdrop, painted full-bleed with background-size: cover.
-  'Background.png': { width: 2000, quality: 78 },
+  // Hero backdrop, painted full-bleed. Sized for a viewport-tall cover on retina.
+  'Background.png': { width: 2800, quality: 78 },
   // Contact section backdrop, also cover.
   'Contact.png': { width: 1760, quality: 78 },
   // Masonry texture — tiled at 220px, so it only ever needs a 2x tile.
@@ -26,7 +26,7 @@ const BUDGET = {
   // Logo: painted at 64px in the header and 36px in the footer.
   'ArquesStudios.png': { width: 128, quality: 90 },
   // Carousel art: cards cap out at 360px tall (--game-image-height).
-  'OneSecond.png': { width: 1200, quality: 80 },
+  'OneSecond.png': { width: 1600, quality: 80 },
   'Handborne.png': { width: 1200, quality: 80 },
   // 'TheSanctuary.png' is deliberately absent: it's small pixel art, and a lossy
   // resize would smear the pixels, so it ships as the original PNG.
@@ -36,6 +36,10 @@ const BUDGET = {
   'game2.jpeg': { width: 900, quality: 80 },
   // About portrait: CSS caps it at 360px wide.
   'about.jpg': { width: 760, quality: 80 },
+  // Flat storefront icon. Lossless so the solid colors stay clean.
+  'flower-shop.png': { width: 960, lossless: true },
+  // Saber key art, painted at card size. Source is already 512px.
+  'saber.png': { width: 512, quality: 82 },
 };
 
 /** Sources no longer referenced anywhere — kept in the repo, left out of the build. */
@@ -90,15 +94,16 @@ async function main() {
     const outName = `${parse(entry.name).name}.webp`;
     const to = resolve(targetDir, outName);
 
-    await sharp(from)
-      .resize({
-        width: budget.width,
-        height: budget.height,
-        fit: budget.height ? 'cover' : 'inside',
-        withoutEnlargement: true,
-      })
-      .webp({ quality: budget.quality, effort: 6 })
-      .toFile(to);
+    const resized = sharp(from).resize({
+      width: budget.width,
+      height: budget.height,
+      fit: budget.height ? 'cover' : 'inside',
+      withoutEnlargement: true,
+    });
+    await (budget.lossless
+      ? resized.webp({ lossless: true, effort: 6 })
+      : resized.webp({ quality: budget.quality, effort: 6 })
+    ).toFile(to);
 
     const after = (await stat(to)).size;
     outputBytes += after;
@@ -107,6 +112,13 @@ async function main() {
         `  (-${Math.round((1 - after / before) * 100)}%)`
     );
   }
+
+  const faviconTo = resolve('public/favicon.png');
+  await sharp(resolve(sourceDir, 'ArquesStudios.png'))
+    .resize(192, 192, { kernel: 'lanczos3' })
+    .png({ compressionLevel: 9, effort: 10 })
+    .toFile(faviconTo);
+  console.log(`  icon   ArquesStudios.png -> public/favicon.png  ${formatBytes((await stat(faviconTo)).size)}`);
 
   console.log(
     `\nImages: ${formatBytes(sourceBytes)} -> ${formatBytes(outputBytes)} ` +
