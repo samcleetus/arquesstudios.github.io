@@ -1093,18 +1093,6 @@
     margin: 0;
   }
 
-  .legal-todo {
-    background: #fff4d6;
-    color: var(--dark-blue);
-    border: 1.5px dashed #9a5b00;
-    border-radius: 0.3rem;
-    padding: 0.08em 0.4em;
-    font-style: normal;
-    font-weight: 700;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
   /* ─── Scroll-to-top ─── */
 
   .scroll-top {
