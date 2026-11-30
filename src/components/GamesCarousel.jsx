@@ -6,21 +6,43 @@ const CLONE_COUNT = 2;
 
 const GAMES = [
   {
-    id: 'one-second',
-    title: 'One Second: Issue #1',
-    accent: '#bf3a5b',
+    id: 'flower-shop',
+    title: 'The Flower Shop',
+    accent: '#d4577f',
+    artLed: true,
+    paragraphs: [
+      'Build a virtual bouquet, write a card, and send it by text or link. Sending is free, and there is no app to install.',
+    ],
+    action: {
+      href: 'https://flowershop.arquesstudios.com',
+      label: 'Open',
+    },
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/flower-shop.webp',
+        width: 997,
+        height: 886,
+        alt: 'Storefront icon for The Flower Shop',
+      },
+    ],
+  },
+  {
+    id: 'cent-isle',
+    title: 'Cent Isle',
+    accent: '#d4a820',
     comingSoon: true,
     artLed: true,
     paragraphs: [
-      'Race through a living 3D comic book. One second is all it takes for disaster to strike, and every choice shapes the final page.',
+      'A financial literacy game about the intuition behind investing. Each match drops you into a shifting economy of inflation, volatility, and time.',
     ],
     imageLayoutClass: 'single',
     images: [
       {
-        src: '/images/OneSecond.webp',
-        width: 3840,
-        height: 2160,
-        alt: 'Title art for One Second: Issue #1',
+        src: '/images/Cent-Isle-1.webp',
+        width: 1170,
+        height: 1857,
+        alt: 'Concept art for Cent Isle',
       },
     ],
   },
@@ -40,6 +62,25 @@ const GAMES = [
         width: 1260,
         height: 1000,
         alt: 'Title art for Handborne',
+      },
+    ],
+  },
+  {
+    id: 'one-second',
+    title: 'One Second: Issue #1',
+    accent: '#bf3a5b',
+    comingSoon: true,
+    artLed: true,
+    paragraphs: [
+      'Race through a living 3D comic book. One second is all it takes for disaster to strike, and every choice shapes the final page.',
+    ],
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/OneSecond.webp',
+        width: 3840,
+        height: 2160,
+        alt: 'Title art for One Second: Issue #1',
       },
     ],
   },
@@ -90,25 +131,6 @@ const GAMES = [
     ],
   },
   {
-    id: 'cent-isle',
-    title: 'Cent Isle',
-    accent: '#d4a820',
-    comingSoon: true,
-    artLed: true,
-    paragraphs: [
-      'A financial literacy game about the intuition behind investing. Each match drops you into a shifting economy of inflation, volatility, and time.',
-    ],
-    imageLayoutClass: 'single',
-    images: [
-      {
-        src: '/images/Cent-Isle-1.webp',
-        width: 1170,
-        height: 1857,
-        alt: 'Concept art for Cent Isle',
-      },
-    ],
-  },
-  {
     id: 'crownlands',
     title: 'Crownlands',
     accent: '#4e9466',
@@ -127,28 +149,6 @@ const GAMES = [
         width: 2001,
         height: 1927,
         alt: 'Concept art of a procedurally generated Crownlands realm',
-      },
-    ],
-  },
-  {
-    id: 'flower-shop',
-    title: 'The Flower Shop',
-    accent: '#d4577f',
-    artLed: true,
-    paragraphs: [
-      'Build a virtual bouquet, write a card, and send it by text or link. Sending is free, and there is no app to install.',
-    ],
-    action: {
-      href: 'https://flowershop.arquesstudios.com',
-      label: 'Open',
-    },
-    imageLayoutClass: 'single',
-    images: [
-      {
-        src: '/images/flower-shop.webp',
-        width: 997,
-        height: 886,
-        alt: 'Storefront icon for The Flower Shop',
       },
     ],
   },
