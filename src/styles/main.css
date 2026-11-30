@@ -748,17 +748,19 @@
   }
 
   .arch-card-foot {
-    margin-top: auto;
     display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 1.2rem;
-    padding-top: 1.35rem;
   }
 
-  .arch-card-action {
-    min-height: 3rem;
+  .arch-card-action:not(:empty) {
     display: flex;
     align-items: center;
+    margin-top: 1.15rem;
+  }
+
+  .arch-card-action:empty {
+    display: none;
   }
 
   .arch-card a.card-action {
@@ -779,7 +781,8 @@
 
   /* Game imagery — shown in full (object-fit: contain) */
   .arch-card .game-images {
-    margin-top: 0;
+    margin-top: auto;
+    padding-top: 1.25rem;
   }
 
   .game-images {
