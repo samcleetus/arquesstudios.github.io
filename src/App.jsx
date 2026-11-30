@@ -250,6 +250,7 @@ function App() {
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
               <a href="publications.html">Publications</a>
+              <a href="terms.html">Terms</a>
               <a href="privacy.html" rel="noopener">
                 Privacy
               </a>
