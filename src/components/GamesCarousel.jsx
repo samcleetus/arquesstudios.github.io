@@ -70,28 +70,6 @@ const GAMES = [
     ],
   },
   {
-    id: 'saber',
-    title: 'Saber',
-    accent: '#49c4ff',
-    artLed: true,
-    paragraphs: [
-      'An in-development macOS menu-bar utility that turns your cursor into an energy blade. Circle to capture a screenshot, or slash a file to move it or send it to the Trash.',
-    ],
-    action: {
-      href: 'https://arques-studios.itch.io/saber',
-      label: 'Play',
-    },
-    imageLayoutClass: 'single',
-    images: [
-      {
-        src: '/images/saber.webp',
-        width: 512,
-        height: 512,
-        alt: 'A blue energy blade on a dark teal glow, the art for Saber',
-      },
-    ],
-  },
-  {
     id: 'the-sanctuary',
     title: 'The Sanctuary',
     accent: '#c0703a',
@@ -110,6 +88,28 @@ const GAMES = [
         width: 630,
         height: 500,
         alt: 'Title art for The Sanctuary, a two-giraffe wildlife rescue clinic',
+      },
+    ],
+  },
+  {
+    id: 'saber',
+    title: 'Saber',
+    accent: '#49c4ff',
+    artLed: true,
+    paragraphs: [
+      'An in-development macOS menu-bar utility that turns your cursor into an energy blade. Circle to capture a screenshot, or slash a file to move it or send it to the Trash.',
+    ],
+    action: {
+      href: 'https://arques-studios.itch.io/saber',
+      label: 'Play',
+    },
+    imageLayoutClass: 'single',
+    images: [
+      {
+        src: '/images/saber.webp',
+        width: 512,
+        height: 512,
+        alt: 'A blue energy blade on a dark teal glow, the art for Saber',
       },
     ],
   },
